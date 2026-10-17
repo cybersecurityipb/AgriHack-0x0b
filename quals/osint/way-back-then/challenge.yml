@@ -11,11 +11,15 @@ description: |
 
   Write the name in romaji, uppercase.
 
-attribution: "AgriHack 0x0B Problem Setter"
+attribution: "nia"
 
 # Scoring
 value: 500
-type: standard
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
 
 # Flag
 flags:
