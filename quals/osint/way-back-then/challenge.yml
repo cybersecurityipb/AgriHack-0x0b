@@ -15,11 +15,7 @@ attribution: "nia"
 
 # Scoring
 value: 500
-type: dynamic
-extra:
-  initial: 500
-  decay: 20
-  minimum: 100
+type: standard
 
 # Flag
 flags:
