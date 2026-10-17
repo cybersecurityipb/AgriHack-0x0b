@@ -11,6 +11,8 @@ description: |
 
   Write the name in romaji, uppercase.
 
+attribution: "AgriHack 0x0B Problem Setter"
+
 # Scoring
 value: 500
 type: standard
