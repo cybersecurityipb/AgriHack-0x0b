@@ -1,0 +1,45 @@
+# CTFd / ctfcli challenge definition.
+# Replace connection_info and the flag with the deployed values before release.
+name: "mau's blog"
+author: "AgriHack 0x0b"
+category: Web Exploitation
+description: |
+  blog temen. keliatannya biasa aja sih.
+
+  Flag format: `agrihack{...}`
+attribution: "Written for AgriHack 0x0b"
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+# Docker/registry deployment is optional. The bundled deployment uses systemd.
+image: null
+protocol: null
+host: null
+
+connection_info: http://chall.agrihack.my.id:32001/
+
+# The hidden solution is uploaded to CTFd but not shown to players.
+solution: solve.md
+
+logic: any
+
+# Keep this in sync with the server's FLAG environment variable.
+flags:
+  - agrihack{masking_is_a_door_that_opens_inward}
+
+topics:
+  - web
+
+tags:
+  - web
+
+files:
+  - HANDOUT.md
+
+# Change to visible when the challenge should be released.
+state: hidden
+version: "0.1"

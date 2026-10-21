@@ -1,0 +1,32 @@
+ARCHIVE VOLUNTEER NOTE — ley.neocities.example
+
+The 2024-11-03 capture is the one Ley asked us to keep. Most of the letters
+folder was excluded from the public index, but one page was crawled before the
+exclusion list went in:
+
+  letters/unsent-07.html
+
+That capture is sealed and Ley kept the lock private. Ley did write it down
+once, at the end of the journal entry from the night the letter was sealed —
+2 Nov 2024 — then edited it back out the next morning and told me it had never
+been posted at all.
+
+It had been posted. And Ley was not the only one keeping those pages.
+
+Mau mirrored the whole site onto a second Neocities account, because Ley kept
+taking things down faster than anyone could read them, and Mau did not trust
+Ley to stop. Ley never asked for the mirror. Mau never mentioned it. That copy
+is where the 2 Nov entry still sits with the lock on it, exactly as Ley wrote
+it that night.
+
+Mau's mirror is gone from the live web too, now. But it was crawled first, and
+that crawler does not take pages down when asked:
+
+  web.archive.org — mausblog.neocities.org
+
+The lock is on the 2 Nov entry, near the bottom, above the sign-off. Give it
+to the sealed capture and it will open.
+
+Don't add any of this to the public calendar. Ley was very clear about that.
+
+— archivist

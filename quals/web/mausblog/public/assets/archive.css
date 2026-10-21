@@ -1,0 +1,95 @@
+body.archive {
+    --ink: #1d2735;
+    --muted: #66758a;
+    --paper: #f7f9fc;
+    --paper-2: #ffffff;
+    --line: #3c4a5e;
+    --shadow: none;
+    background: #dfe4ea;
+    background-image: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body.archive .wrap { width: min(1000px, calc(100% - 28px)); }
+body.archive .site-head {
+    background: #fff;
+    border: 1px solid #b9c3d1;
+    box-shadow: none;
+    padding: 20px 22px;
+}
+body.archive .site-head::after { content: none; }
+body.archive .site-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0;
+    color: #1d2735;
+}
+body.archive .site-sub { color: #5d6b7d; }
+body.archive .panel {
+    background: #fff;
+    border: 1px solid #b9c3d1;
+    box-shadow: none;
+}
+body.archive .nav { display: none; }
+body.archive .footer { border-top: 1px solid #c7d0dc; color: #6f7d8f; }
+
+.archive-search {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.archive-search input {
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #8e9caf;
+    padding: 9px 11px;
+    border-radius: 2px;
+}
+.archive-search button {
+    border: 1px solid #2f5f8f;
+    background: #3f78ae;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 2px;
+}
+.archive-search button:hover { background: #346693; }
+
+.archive-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+}
+.archive-table th, .archive-table td {
+    text-align: left;
+    border-bottom: 1px solid #d4dbe5;
+    padding: 10px 8px;
+    vertical-align: top;
+}
+.archive-table th { color: #55657a; font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.archive-table tr:hover td { background: #f1f6fb; }
+.archive-table .status { color: #2e7d4f; font-family: var(--terminal); font-size: 1.05rem; }
+.archive-table .date-link { font-weight: 600; }
+
+.archive-note {
+    font-size: .8rem;
+    color: #66758a;
+    border-top: 1px solid #d4dbe5;
+    margin-top: 18px;
+    padding-top: 12px;
+}
+.archive-badge {
+    display: inline-block;
+    background: #e8eef6;
+    border: 1px solid #b9c3d1;
+    color: #3c4a5e;
+    font-size: .72rem;
+    padding: 2px 7px;
+    border-radius: 2px;
+}
+.snapshot-banner {
+    background: #fff4c2;
+    border: 1px solid #d6bd5d;
+    color: #6b5514;
+    padding: 10px 12px;
+    font-size: .84rem;
+    margin-bottom: 18px;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "hamportal-silent-url-heist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An isolated reflected-XSS student portal CTF",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/challenge.test.js",
+    "solve": "node solver/solve.js"
+  },
+  "dependencies": {
+    "express": "4.22.3",
+    "puppeteer-core": "25.14.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

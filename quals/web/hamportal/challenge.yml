@@ -1,0 +1,57 @@
+# CTFd / ctfcli challenge definition.
+# Replace connection_info and the flag with the deployed values before release.
+name: "HamPORTAL"
+author: "AgriHack 0x0b"
+category: Web Exploitation
+description: |
+  HamPORTAL, portal kampus buat ngurus KRS, biodata, sama lapor-lapor ke admin.
+  Katanya aman. Coba aja buktiin.
+
+  Login demo:
+
+  ```text
+  Username: curiousjalvin
+  Password: aduhenakbanget!
+  ```
+
+  Flag format: `agrihack{...}`
+attribution: "Written for AgriHack 0x0b"
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+# Docker/registry deployment is optional. The bundled deployment uses systemd.
+image: null
+protocol: null
+host: null
+
+# Public challenge origin.
+connection_info: http://chall.agrihack.my.id:32000/
+
+# The hidden solution is uploaded to CTFd but not shown to players.
+solution: solve.md
+
+logic: any
+
+# Keep this in sync with the server's FLAG environment variable.
+flags:
+  - agrihack{reflected_xss_steals_ur_data_just_from_opening_a_url}
+
+topics:
+  - reflected XSS
+  - admin bot
+  - same-origin policy
+  - browser exfiltration
+
+tags:
+  - web
+
+files:
+  - HANDOUT.md
+
+# Change to visible when the challenge should be released.
+state: hidden
+version: "0.1"

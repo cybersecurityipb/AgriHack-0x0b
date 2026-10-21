@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>small doors</title>
+    <meta name="description" content="A tiny game about a tiny door.">
+    <link rel="icon" href="/assets/art/ley.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/game/game.css">
+</head>
+<body>
+    <div id="game-root">
+        <canvas id="scene2d" width="640" height="360" aria-label="A small pixel-art room"></canvas>
+        <canvas id="scene3d" class="hidden-canvas" aria-label="A very large dark room"></canvas>
+        <div id="vignette" aria-hidden="true"></div>
+
+        <header id="hud" class="hud hidden">
+            <div class="hud-left">
+                <div class="hud-title">small doors</div>
+                <div id="room-label" class="hud-sub">the small room</div>
+            </div>
+            <div class="hud-right">
+                <div id="objective" class="hud-objective">talk to your friends</div>
+                <div id="notes-count" class="hud-count">0 / 3</div>
+                <button id="mute" class="hud-button" type="button" aria-label="Toggle sound">sound on</button>
+                <button id="fullscreen" class="hud-button" type="button" aria-label="Toggle fullscreen">fullscreen</button>
+            </div>
+        </header>
+
+        <div id="crosshair" class="crosshair hidden" aria-hidden="true"></div>
+        <div id="prompt" class="prompt hidden" role="status" aria-live="polite"></div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <div id="controls" class="controls hidden">
+            <span id="controls-text">WASD / arrows move · E talk · Shift run</span>
+        </div>
+
+        <div id="stamina-wrap" class="stamina-wrap hidden" aria-label="stamina">
+            <span>breath</span>
+            <div class="stamina-track"><div id="stamina-bar" class="stamina-bar"></div></div>
+        </div>
+
+        <div id="dialogue" class="dialogue hidden" role="dialog" aria-live="polite">
+            <div class="dialogue-head">
+                <span id="dialogue-name" class="dialogue-name">ley</span>
+                <span class="dialogue-hint">E / click to continue</span>
+            </div>
+            <div id="dialogue-text" class="dialogue-text"></div>
+        </div>
+
+        <div id="note" class="note-overlay hidden" role="dialog" aria-modal="true">
+            <article class="note-paper">
+                <div id="note-kicker" class="note-kicker">a thing she left behind</div>
+                <h2 id="note-title">note</h2>
+                <div id="note-body" class="note-body"></div>
+                <div id="note-extra" class="note-extra"></div>
+                <div class="note-footer"><span id="note-hint">E / click to close</span></div>
+            </article>
+        </div>
+
+        <div id="pause" class="pause hidden">
+            <div class="pause-card">
+                <strong>click to look around</strong>
+                <span>WASD move · mouse look · Shift run · E read · F fullscreen · hold Esc to leave</span>
+            </div>
+        </div>
+
+        <div id="focus-lost" class="focus-lost hidden" role="alertdialog" aria-modal="true" aria-labelledby="focus-lost-message">
+            <div class="focus-lost-card">
+                <p class="focus-lost-kicker">ley</p>
+                <p id="focus-lost-message" class="focus-lost-message">don't go...</p>
+                <p class="focus-lost-sub">the room forgets you when you leave. so do i.</p>
+                <button id="focus-return" class="start-button" type="button">come back</button>
+            </div>
+        </div>
+
+        <div id="fade" class="fade" aria-hidden="true">
+            <div id="fade-text" class="fade-text"></div>
+        </div>
+
+        <div id="start" class="start">
+            <div class="start-grain" aria-hidden="true"></div>
+            <div class="start-card">
+                <p class="start-kicker">a game ley made for mau</p>
+                <h1>small doors</h1>
+                <p id="start-sub" class="start-sub">You are Mau. She left the link in a letter she never sent.</p>
+                <p class="start-warning">headphones recommended · one small door</p>
+                <button id="start-button" class="start-button" type="button">open the door</button>
+                <p class="start-note" id="start-note">WASD / arrows to move. E to talk. Shift to run. F toggles fullscreen. Hold Esc to leave. Look at the small things.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/game/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "maus-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cute-to-horror web CTF that starts on mau's blog and ends behind a tiny door",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/challenge.test.js tests/progress.test.js"
+  },
+  "dependencies": {
+    "express": "4.22.3",
+    "three": "0.160.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

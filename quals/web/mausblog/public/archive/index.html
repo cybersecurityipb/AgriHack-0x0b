@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wayback Shelf — ley.neocities.example</title>
+    <link rel="icon" href="/assets/art/ley.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/base.css">
+    <link rel="stylesheet" href="/assets/archive.css">
+</head>
+<body class="archive">
+    <div class="archive-bar">
+        <div class="archive-inner">
+            <strong>THE WAYBACK SHELF</strong>
+            <span class="snapshot-tag">offline mirror</span>
+            <span class="spacer"></span>
+            <a href="/sites/ley/">live site</a>
+            <a href="/">home</a>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <header class="site-head">
+            <h1 class="site-title">The Wayback Shelf</h1>
+            <p class="site-sub">A small local archive of pages that used to be online. Enter a URL to browse its captures.</p>
+        </header>
+
+        <section class="panel">
+            <form class="archive-search" id="archive-search" autocomplete="off">
+                <label for="archive-url" class="tiny" style="width:100%;"><b>URL</b></label>
+                <input id="archive-url" name="url" value="ley.neocities.example" spellcheck="false" aria-label="URL to search">
+                <button type="submit">Browse history</button>
+            </form>
+            <p class="archive-note">This mirror contains captures for <b>ley.neocities.example</b> only. Dates are shown in local time. Some assets may be missing.</p>
+        </section>
+
+        <section class="panel">
+            <h2 id="capture-heading" style="font-family:Arial, sans-serif; font-size:1.1rem;">Captures for ley.neocities.example</h2>
+            <p class="tiny muted" id="capture-count">loading…</p>
+            <table class="archive-table">
+                <thead>
+                    <tr>
+                        <th>Captured</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Open</th>
+                    </tr>
+                </thead>
+                <tbody id="capture-body">
+                    <tr><td colspan="4">loading captures…</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="panel">
+            <h2 style="font-family:Arial, sans-serif; font-size:1rem;">About this capture</h2>
+            <p class="tiny">These pages were saved by a volunteer who liked small websites. The archive is not connected to the live site. Links may lead to pages that no longer exist.</p>
+            <p class="tiny muted">If you are looking for the old letters folder, it was never listed in the public calendar.</p>
+        </section>
+
+        <footer class="footer">
+            <p>The Wayback Shelf · a local mirror · no tracking</p>
+        </footer>
+    </div>
+
+    <script>
+        const body = document.getElementById('capture-body');
+        const count = document.getElementById('capture-count');
+        const heading = document.getElementById('capture-heading');
+        const form = document.getElementById('archive-search');
+        const input = document.getElementById('archive-url');
+
+        function render(snapshots, url) {
+            if (!snapshots.length) {
+                body.innerHTML = '<tr><td colspan="4">No captures found for this URL.</td></tr>';
+                count.textContent = '0 captures';
+                return;
+            }
+            body.replaceChildren(...snapshots.map(snapshot => {
+                const row = document.createElement('tr');
+                const dateCell = document.createElement('td');
+                const link = document.createElement('a');
+                link.className = 'date-link';
+                link.href = `/archive/${snapshot.id}/`;
+                link.textContent = `${snapshot.date} · ${snapshot.time}`;
+                dateCell.append(link);
+                const status = document.createElement('td');
+                status.className = 'status';
+                status.textContent = snapshot.status;
+                const note = document.createElement('td');
+                note.textContent = snapshot.note;
+                const open = document.createElement('td');
+                const openLink = document.createElement('a');
+                openLink.href = `/archive/${snapshot.id}/`;
+                openLink.textContent = 'open ↗';
+                open.append(openLink);
+                row.append(dateCell, status, note, open);
+                return row;
+            }));
+            count.textContent = `${snapshots.length} captures`;
+            heading.textContent = `Captures for ${url}`;
+        }
+
+        async function load(url) {
+            body.innerHTML = '<tr><td colspan="4">loading captures…</td></tr>';
+            count.textContent = 'loading…';
+            try {
+                const res = await fetch('/api/archive/snapshots');
+                const data = await res.json();
+                const normalized = url.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/$/, '');
+                const matches = normalized === data.url ? data.snapshots : [];
+                render(matches, normalized || data.url);
+            } catch {
+                body.innerHTML = '<tr><td colspan="4">The shelf is unavailable right now.</td></tr>';
+                count.textContent = 'error';
+            }
+        }
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            load(input.value);
+        });
+
+        load(input.value);
+    </script>
+</body>
+</html>

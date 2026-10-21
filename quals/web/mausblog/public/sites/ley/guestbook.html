@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>guestbook ☆ ley's little planet</title>
+    <link rel="icon" href="/assets/art/ley.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/base.css">
+    <link rel="stylesheet" href="/assets/ley.css">
+</head>
+<body class="ley">
+    <div class="marquee"><span>☆ guestbook ☆ say hi ☆ tell me your favourite tiny thing ☆ be nice or cing will bite you ☆</span></div>
+    <div class="wrap">
+        <header class="site-head">
+            <h1 class="site-title">guestbook <span class="sparkle">☆</span></h1>
+            <p class="site-sub">I read every message. Yes, even the ones from Joe.</p>
+        </header>
+        <nav class="nav" aria-label="Main">
+            <a href="/sites/ley/">home</a>
+            <a href="/sites/ley/about.html">about me</a>
+            <a href="/sites/ley/journal.html">journal</a>
+            <a href="/sites/ley/photos.html">photos</a>
+            <a href="/sites/ley/projects.html">projects</a>
+            <a href="/sites/ley/guestbook.html" aria-current="page">guestbook</a>
+            <a href="/sites/ley/links.html">friends</a>
+        </nav>
+
+        <div class="layout">
+            <main>
+                <section class="panel">
+                    <h2>leave a note</h2>
+                    <form id="guestbook-form" autocomplete="off">
+                        <label for="gb-name" style="display:block; margin-bottom:4px;"><b>name</b></label>
+                        <input id="gb-name" name="name" maxlength="32" required placeholder="your name or a nice alias" style="width:100%; max-width:360px; padding:8px; border:2px solid var(--line); background:#fff; margin-bottom:12px;">
+                        <label for="gb-message" style="display:block; margin-bottom:4px;"><b>message</b></label>
+                        <textarea id="gb-message" name="message" rows="4" maxlength="240" required placeholder="say something nice! or just say hi :)" style="width:100%; padding:8px; border:2px solid var(--line); background:#fff; resize:vertical;"></textarea>
+                        <p class="tiny muted">max 240 characters. no mean stuff. cing is watching.</p>
+                        <button class="button button--pink" type="submit">sign guestbook</button>
+                        <span id="gb-status" class="tiny" role="status" aria-live="polite"></span>
+                    </form>
+                </section>
+
+                <section class="panel panel--pink">
+                    <h2>messages</h2>
+                    <div id="guestbook-list" aria-live="polite">
+                        <p class="muted tiny">loading messages…</p>
+                    </div>
+                </section>
+            </main>
+
+            <aside>
+                <div class="side-card">
+                    <h3>guestbook rules</h3>
+                    <p class="tiny">1. be nice.<br>2. no spoilers for the webcomic.<br>3. if you found the tiny door, don't tell joe. he'll make it a thing.</p>
+                </div>
+                <div class="side-card">
+                    <h3>currently</h3>
+                    <p class="tiny">reading: every message twice<br>drinking: strawberry milk<br>listening: the same three songs</p>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <p>☆ this site is a little homemade ☆</p>
+            <p>© 2026 ley · <a href="/sites/ley/">home</a> · <a href="/sites/ley/links.html">friends</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const list = document.getElementById('guestbook-list');
+        const form = document.getElementById('guestbook-form');
+        const status = document.getElementById('gb-status');
+
+        function render(entries) {
+            if (!entries.length) {
+                list.innerHTML = '<p class="muted tiny">no messages yet. be the first!</p>';
+                return;
+            }
+            list.replaceChildren(...entries.map(entry => {
+                const wrap = document.createElement('div');
+                wrap.className = 'guestbook-entry';
+                const who = document.createElement('b');
+                who.textContent = entry.name;
+                const when = document.createElement('time');
+                when.dateTime = entry.at;
+                when.textContent = new Date(entry.at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                const text = document.createElement('p');
+                text.textContent = entry.message;
+                text.style.margin = '5px 0 0';
+                wrap.append(who, ' ', when, text);
+                return wrap;
+            }));
+        }
+
+        async function load() {
+            try {
+                const res = await fetch('/api/guestbook');
+                render(await res.json());
+            } catch {
+                list.innerHTML = '<p class="muted tiny">the guestbook is napping. try again in a minute.</p>';
+            }
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            status.textContent = 'sending…';
+            const data = Object.fromEntries(new FormData(form).entries());
+            try {
+                const res = await fetch('/api/guestbook', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+                const body = await res.json();
+                if (!res.ok) throw new Error(body.error || 'could not sign');
+                form.reset();
+                status.textContent = 'thank you! your note is up there ☆';
+                await load();
+            } catch (error) {
+                status.textContent = error.message;
+            }
+        });
+
+        load();
+    </script>
+</body>
+</html>

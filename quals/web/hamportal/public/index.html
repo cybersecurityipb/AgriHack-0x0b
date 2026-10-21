@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beranda - HamPORTAL</title>
+
+    <!-- Favicon -->
+    
+
+    <!-- Ionicons -->
+    
+    
+
+    <!-- Google Fonts -->
+    
+    
+    
+    
+    
+
+    <!-- AdminLTE 3 (Includes Bootstrap 4) -->
+    <link rel="stylesheet" href="/assets/vendor/adminlte.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/assets/vendor/fontawesome.min.css">
+
+    <!-- SweetAlert2 -->
+    
+    
+
+    <!-- jQuery & Bootstrap & AdminLTE -->
+    <script src="/assets/vendor/jquery.min.js"></script>
+    <script src="/assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/assets/vendor/adminlte.min.js"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        :root { font-size: 16px !important; }
+        body { font-family: Poppins, sans-serif !important; color: #525f7f; background-color: #f3f4ff; }
+        .content-wrapper { background-color: #f3f4ff; }
+        
+        /* AdminLTE Overrides */
+        .main-header { border-bottom: 0; }
+        .main-footer { border-top: 0; font-size: .75rem; }
+        .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: linear-gradient(90deg, #1e33f2 39.07%, #1e8cf2 100%);
+            border-radius: 25px;
+            color: #fff;
+        }
+        [class*=sidebar-light-] .nav-sidebar > .nav-item.menu-open > .nav-link,
+        [class*=sidebar-light-] .nav-sidebar > .nav-item:hover > .nav-link,
+        [class*=sidebar-light-] .nav-treeview > .nav-item > .nav-link:hover {
+            background: transparent;
+            color: #1e33f2;
+            font-weight: 600;
+        }
+
+        /* Typography & Utility */
+        .text-blue { color: #263c92 !important; }
+        .text-purple { color: #4d44b5 !important; }
+        .font-10px { font-size: .625rem !important; }
+        .font-12px { font-size: .75rem !important; }
+        .font-14px { font-size: .875rem !important; }
+        .font-16px { font-size: 1rem !important; }
+        .font-18px { font-size: 1.125rem !important; }
+        .shadow1 { box-shadow: 0 4px 4px rgba(0, 0, 0, .04); }
+        
+        /* Buttons & Forms */
+        .btn-primary {
+            color: #fff !important;
+            background-color: #4d44b5 !important;
+            border-color: #4d44b5 !important;
+            box-shadow: 0 4px 6px rgba(50, 50, 93, .11), 0 1px 3px rgba(0, 0, 0, .08);
+        }
+        .btn-primary:hover { background-color: #3f37a0 !important; border-color: #3f37a0 !important; }
+        .form-control { border-radius: 14px; height: calc(2.5rem + 2px); font-size: .875rem; }
+        .input-group-text { border-radius: 14px; }
+        .btn { border-radius: .25rem; font-size: .875rem; transition: all .2s ease-in-out; }
+        .btn:hover { transform: translateY(-.15rem); box-shadow: 0 .25rem .75rem rgba(30, 34, 40, .15); }
+
+        /* Navbar & Dropdown */
+        .header-avatar { border-radius: 50%; width: 38px; height: 38px; object-fit: cover; }
+        #navbarUserMenuLink { padding-top: 0; padding-bottom: 0; }
+        #navbarUserMenuLink::after { vertical-align: middle; }
+        .navbar-username { line-height: 1rem; }
+        .dropdown-menu { box-shadow: 0 50px 100px rgba(50,50,93,.1), 0 15px 35px rgba(50,50,93,.15), 0 5px 15px rgba(0,0,0,.1); border: 0; }
+        .dropdown-item { font-size: .875rem; }
+        .app-link-grid { text-align: center; border-radius: .375rem; font-size: .75rem !important; }
+        .app-link-grid .fa, .app-link-grid .fas, .app-link-grid .far { display: block; font-size: 1.2rem; margin-bottom: .5rem; color: #666; }
+        .fa.gradient-purple, .fas.gradient-purple, .far.gradient-purple {
+            color: #9c47fc;
+            background: -webkit-linear-gradient(#9c47fc, #356ad2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Recreated Sprite Icons (Inline SVGs) */
+        .bg-icon_student {
+            width: 51px; height: 51px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51 51" fill="none"><circle cx="25.5" cy="25.5" r="25.5" fill="%234d44b5"/><path d="M25.5 13C22.4624 13 20 15.4624 20 18.5C20 21.5376 22.4624 24 25.5 24C28.5376 24 31 21.5376 31 18.5C31 15.4624 28.5376 13 25.5 13Z" fill="white"/><path d="M25.5 27C19.701 27 15 31.701 15 37.5H36C36 31.701 31.299 27 25.5 27Z" fill="white"/></svg>') no-repeat center center;
+            background-size: contain;
+        }
+        .bg-icon_matkul_kumulatif {
+            width: 51px; height: 51px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51 51" fill="none"><circle cx="25.5" cy="25.5" r="25.5" fill="%23ea580c"/><path d="M19 14H29L33 18V37H19V14Z" fill="white"/><path d="M29 14V18H33" fill="%23fbd38d"/><rect x="22" y="22" width="8" height="2" fill="%23ea580c"/><rect x="22" y="26" width="8" height="2" fill="%23ea580c"/><rect x="22" y="30" width="5" height="2" fill="%23ea580c"/></svg>') no-repeat center center;
+            background-size: contain;
+        }
+        .bg-icon_sks_kumulatif {
+            width: 51px; height: 51px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51 51" fill="none"><circle cx="25.5" cy="25.5" r="25.5" fill="%23ca8a04"/><path d="M19 14H29L33 18V37H19V14Z" fill="white"/><path d="M29 14V18H33" fill="%23fef08a"/><rect x="22" y="22" width="8" height="2" fill="%23ca8a04"/><rect x="22" y="26" width="8" height="2" fill="%23ca8a04"/><rect x="22" y="30" width="5" height="2" fill="%23ca8a04"/></svg>') no-repeat center center;
+            background-size: contain;
+        }
+        .bg-icon_ipk_terakhir {
+            width: 51px; height: 51px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51 51" fill="none"><circle cx="25.5" cy="25.5" r="25.5" fill="%23059669"/><path d="M15 25H19L21 17L25 34L28 21L30 25H36" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center center;
+            background-size: contain;
+        }
+        .bg-icon_calender {
+            width: 24px; height: 24px; display: inline-block;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23f05252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>') no-repeat center center;
+            background-size: contain;
+        }
+        .bg-icon_oclock {
+            width: 24px; height: 24px; display: inline-block;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23e3a008" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>') no-repeat center center;
+            background-size: contain;
+        }
+        .bg-icon_map {
+            width: 24px; height: 24px; display: inline-block;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>') no-repeat center center;
+            background-size: contain;
+        }
+
+        /* Tailwind Utilities (Subset) */
+        .tw-float-right { float: right; }
+        .tw-clear-both { clear: both; }
+        .tw-inline-block { display: inline-block; }
+        .tw-flex { display: flex; }
+        .tw-flex-1 { flex: 1 1 0%; }
+        .tw-flex-none { flex: none; }
+        .tw-flex-col { flex-direction: column; }
+        .tw-flex-wrap { flex-wrap: wrap; }
+        .tw-items-center { align-items: center; }
+        .tw-justify-center { justify-content: center; }
+        .tw-justify-between { justify-content: space-between; }
+        
+        /* Grid System */
+        .tw-grid { display: grid; }
+        .tw-grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .tw-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .tw-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .tw-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        
+        /* Gaps */
+        .tw-gap-2 { gap: 0.5rem; }
+        .tw-gap-4 { gap: 1rem; }
+        .tw-gap-6 { gap: 1.5rem; }
+
+        /* Margins & Paddings */
+        .tw-mx-auto { margin-left: auto; margin-right: auto; }
+        .tw-my-16 { margin-top: 4rem; margin-bottom: 4rem; }
+        .tw-mt-2 { margin-top: .5rem; }
+        .tw-mt-3 { margin-top: .75rem; }
+        .tw-mt-4 { margin-top: 1rem; }
+        .tw-mt-5 { margin-top: 1.25rem; }
+        .tw-mt-6 { margin-top: 1.5rem; }
+        .tw-mt-8 { margin-top: 2rem; }
+        .tw-mr-2 { margin-right: .5rem; }
+        .tw-mr-3 { margin-right: .75rem; }
+        .tw-mr-4 { margin-right: 1rem; }
+        .tw-mb-1 { margin-bottom: .25rem; }
+        .tw-mb-2 { margin-bottom: .5rem; }
+        .tw-mb-3 { margin-bottom: .75rem; }
+        .tw-mb-4 { margin-bottom: 1rem; }
+        .tw-mb-5 { margin-bottom: 1.25rem; }
+        .tw-mb-6 { margin-bottom: 1.5rem; }
+        .tw-mb-8 { margin-bottom: 2rem; }
+        .tw-mb-9 { margin-bottom: 2.25rem; }
+        .tw-mb-16 { margin-bottom: 4rem; }
+        .tw-p-3 { padding: .75rem; }
+        .tw-p-4 { padding: 1rem; }
+        .tw-p-5 { padding: 1.25rem; }
+        .tw-p-6 { padding: 1.5rem; }
+        .tw-px-3 { padding-left: .75rem; padding-right: .75rem; }
+        .tw-px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .tw-px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .tw-px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .tw-px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+        .tw-px-9 { padding-left: 2.25rem; padding-right: 2.25rem; }
+        .tw-py-1 { padding-top: .25rem; padding-bottom: .25rem; }
+        .tw-py-2 { padding-top: .5rem; padding-bottom: .5rem; }
+        .tw-py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+        .tw-py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .tw-py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .tw-py-9 { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+        .tw-pt-3 { padding-top: .75rem; }
+        .tw-pl-3 { padding-left: .75rem; }
+        .tw-pl-4 { padding-left: 1rem; }
+        .tw-pl-6 { padding-left: 1.5rem; }
+
+        /* Borders & Radius */
+        .tw-rounded { border-radius: .25rem; }
+        .tw-rounded-md { border-radius: .375rem; }
+        .tw-rounded-lg { border-radius: .5rem; }
+        .tw-rounded-xl { border-radius: .75rem; }
+        .tw-rounded-2xl { border-radius: 1rem; }
+        .tw-rounded-3xl { border-radius: 1.5rem; }
+        .tw-rounded-full { border-radius: 9999px; }
+        .tw-border { border-width: 1px; border-style: solid; border-color: #e5e7eb; }
+        .tw-border-l-2 { border-left-width: 2px; border-left-style: solid; border-left-color: #e5e7eb; }
+        .tw-border-gray-200 { border-color: #e5e7eb; }
+
+        /* Colors */
+        .tw-bg-white { background-color: #fff; }
+        .tw-bg-gray-100 { background-color: #f3f4f6; }
+        .tw-bg-gray-200 { background-color: #e5e7eb; }
+        .tw-bg-gray-300 { background-color: #d1d5db; }
+        .tw-bg-gray-500 { background-color: #6b7280; }
+        .tw-bg-purple-200 { background-color: #ddd6fe; }
+        .tw-bg-sp-purple { background-color: #4d44b5; }
+        .tw-bg-sp-orange { background-color: #fb7d5b; }
+        
+        .tw-text-center { text-align: center; }
+        .tw-text-xs { font-size: .75rem; line-height: 1rem; }
+        .tw-text-sm { font-size: .875rem; line-height: 1.25rem; }
+        .tw-text-base { font-size: 1rem; line-height: 1.3rem; }
+        .tw-text-lg { font-size: 1.125rem; line-height: 1.5rem; }
+        .tw-text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .tw-text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .tw-font-medium { font-weight: 500; }
+        .tw-font-semibold { font-weight: 600; }
+        .tw-font-bold { font-weight: 700; }
+        
+        .tw-text-white { color: #fff; }
+        .tw-text-gray-400 { color: #9ca3af; }
+        .tw-text-gray-500 { color: #6b7280; }
+        .tw-text-gray-600 { color: #4b5563; }
+        .tw-text-gray-800 { color: #1f2937; }
+        .tw-text-sp-purple { color: #4d44b5; }
+        .tw-text-sp-orange { color: #fb7d5b; }
+        .tw-text-sp-paragraph { color: #333; }
+        .tw-text-sp-muted-text { color: #666; }
+        
+        .tw-shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06); }
+        .tw-shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06); }
+        .tw-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        
+        @keyframes tw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+        .tw-animate-pulse { animation: tw-pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+
+        /* Responsive Utilities */
+        @media (max-width: 767.98px) {
+            .w-full { width: 100% !important; }
+            .navbar-username { font-size: .875rem; }
+        }
+        @media (min-width: 640px) {
+            .sm\:tw-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 768px) {
+            .md\:tw-flex { display: flex; }
+            .md\:tw-flex-row { flex-direction: row; }
+            .md\:tw-w-1\/2 { width: 50%; }
+            .md\:tw-w-1\/3 { width: 33.333%; }
+            .md\:tw-w-2\/3 { width: 66.667%; }
+            .md\:tw-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .md\:tw-pl-4 { padding-left: 1rem; }
+            .md\:tw-pl-6 { padding-left: 1.5rem; }
+            .md\:tw-border-l-2 { border-left-width: 2px; border-left-style: solid; border-left-color: #e5e7eb; }
+            .md\:tw-text-sm { font-size: .875rem; line-height: 1.25rem; }
+        }
+        @media (min-width: 1024px) {
+            .lg\:tw-w-1\/4 { width: 25%; }
+            .lg\:tw-w-3\/4 { width: 75%; }
+            .lg\:tw-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+    </style>
+<link rel="icon" href="/assets/avatar.svg"><link rel="stylesheet" href="/assets/fonts/poppins.css"><link rel="stylesheet" href="/assets/challenge.css"></head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+
+        <!-- Navbar -->
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" aria-label="Buka atau tutup navigasi" href="#"><i class="fas fa-bars"></i></a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ml-auto">
+                <!-- Compass Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link px-2" data-toggle="dropdown" href="#" aria-expanded="false">
+                        <i class="far fa-compass" style="font-size: 1.5rem"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style="max-height: 400px; overflow-y: auto; width: 450px !important;">
+                        <div class="dropdown-divider"></div>
+                        <span class="dropdown-item dropdown-header">Aplikasi</span>
+                        <div class="row mx-0">
+                            <a class="dropdown-item col-4 app-link-grid" href="/bantuan"><i class="fas fa-question-circle gradient-purple"></i>Help Center</a>
+                            <a class="dropdown-item col-4 app-link-grid" href="/aktivitas"><i class="fas fa-clipboard-list gradient-purple"></i>Aktivitas</a>
+                            <a class="dropdown-item col-4 app-link-grid" href="/ssc"><i class="fas fa-envelope gradient-purple"></i>SSC</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <span class="dropdown-item dropdown-header">LMS</span>
+                        <div class="row mx-0">
+                            <a class="dropdown-item col-4 app-link-grid" href="/lms/newlms"><i class="fas fa-chalkboard-teacher gradient-purple"></i>NewLMS</a>
+                            <a class="dropdown-item col-4 app-link-grid" href="/lms/evieta"><i class="fas fa-chalkboard-teacher gradient-purple"></i>Evieta</a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Chat -->
+                <li class="nav-item">
+                    <a class="nav-link px-2" href="/pesan">
+                        <i class="far fa-comments" style="font-size: 1.5rem"></i>
+                    </a>
+                </li>
+
+                <!-- Notifications -->
+                <li class="nav-item dropdown mr-1">
+                    <a class="nav-link px-2" data-toggle="dropdown" href="#" aria-label="Notifikasi">
+                        <i class="far fa-bell" style="font-size: 1.5rem"></i>
+                        <span id="notification-badge" class="badge badge-danger navbar-badge text-bold" hidden>5</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                        <span class="dropdown-item dropdown-header">Notifikasi Terbaru</span>
+                        <div class="dropdown-divider"></div>
+                        <a href="/notifikasi" class="dropdown-item notification-menu-item">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-chart-line text-primary mt-1 mr-2"></i>
+                                <div><b class="d-block">Nilai Kalkulus II telah dipublikasikan</b><small class="text-muted">19 Oktober 2026</small></div>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/notifikasi" class="dropdown-item notification-menu-item">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-calendar-alt text-warning mt-1 mr-2"></i>
+                                <div><b class="d-block">Jadwal UTS semester ganjil tersedia</b><small class="text-muted">18 Oktober 2026</small></div>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/notifikasi" class="dropdown-item notification-menu-item">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-award text-success mt-1 mr-2"></i>
+                                <div><b class="d-block">Pendaftaran beasiswa prestasi dibuka</b><small class="text-muted">10 Oktober 2026</small></div>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item dropdown-footer" href="/notifikasi">Lihat Semua Notifikasi</a>
+                    </div>
+                </li>
+
+                <!-- User -->
+                <li class="d-flex nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarUserMenuLink" data-toggle="dropdown">
+                        <img src="/assets/avatar.svg" class="header-avatar shadow1 d-inline-block mr-2" alt="User">
+                        <div class="d-none d-md-inline-block align-middle" style="margin-bottom:-5px;">
+                            <b class="d-block navbar-username">Curious Jalvin</b>
+                            <small class="navbar-nim">H0403260001</small>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="/biodata"><i class="fa fa-user-alt"></i> Biodata</a>
+                        <a class="dropdown-item" href="/ubah-password"><i class="fa fa-key"></i> Ubah Password</a>
+                        <a class="dropdown-item" href="/logout"><i class="fa fa-sign-out-alt"></i> Keluar</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Sidebar -->
+        <aside class="main-sidebar sidebar-light-primary elevation-6">
+            <a href="/" class="brand-link text-center">
+                <p class="brand-text font-weight-bold mb-0"><span class="text-purple">Ham</span>PORTAL</p>
+            </a>
+
+            <div class="sidebar">
+                <nav id="sidebar" class="mt-2">
+                    <form id="sidebar-filter-menu" class="sidebar-form mb-3 mt-3 ml-1" onsubmit="return false;">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="dataSearchInput" placeholder="Cari Menu..." aria-label="Cari menu">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="tombolSearch"><i class="fa fa-search"></i></span>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                        <li class="nav-item">
+                            <a href="/" class="d-flex nav-link active" data-nav="beranda">
+                                <i class="nav-icon fas fa-home"></i>
+                                <p style="margin-left:5px;">Beranda</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="d-flex nav-link">
+                                <i class="nav-icon fas fa-book"></i>
+                                <p style="margin-left:5px;">Akademik <i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a class="nav-link" href="/akademik/jadwal-kuliah" data-nav="jadwal-kuliah"><i class="nav-icon far fa-circle"></i><p>Jadwal Kuliah</p></a></li>
+                                <li class="nav-item"><a class="nav-link" href="/akademik/jadwal-ujian" data-nav="jadwal-ujian"><i class="nav-icon far fa-circle"></i><p>Jadwal Ujian</p></a></li>
+                                <li class="nav-item"><a class="nav-link" href="/akademik/rekapitulasi-studi" data-nav="rekap-studi"><i class="nav-icon far fa-circle"></i><p>Rekapitulasi Studi</p></a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="d-flex nav-link">
+                                <i class="nav-icon fas fa-clipboard-list"></i>
+                                <p style="margin-left:5px;">Rencana Studi <i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a class="nav-link" href="/rencana-studi/perwalian" data-nav="perwalian"><i class="nav-icon far fa-circle"></i><p>Perwalian</p></a></li>
+                                <li class="nav-item"><a class="nav-link" href="/rencana-studi/krs" data-nav="krs"><i class="nav-icon far fa-circle"></i><p>Pengisian KRS</p></a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="d-flex nav-link" href="/kemahasiswaan" data-nav="kemahasiswaan">
+                                <i class="nav-icon fas fa-user-graduate"></i>
+                                <p style="margin-left:5px;">Kemahasiswaan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/spp" data-nav="spp">
+                                <i class="nav-icon fas fa-money-bill-wave"></i>
+                                <p style="margin-left:5px;">SPP</p>
+                            </a>
+                        </li>
+                        <li class="nav-header">LAYANAN</li>
+                        <li class="nav-item"><a class="nav-link" href="/notifikasi" data-nav="notifikasi"><i class="nav-icon far fa-bell"></i><p style="margin-left:5px;">Notifikasi</p></a></li>
+                        <li class="nav-item"><a class="nav-link" href="/pengumuman" data-nav="pengumuman"><i class="nav-icon fas fa-bullhorn"></i><p style="margin-left:5px;">Pengumuman</p></a></li>
+                        <li class="nav-item"><a class="nav-link" href="/aktivitas" data-nav="aktivitas"><i class="nav-icon fas fa-history"></i><p style="margin-left:5px;">Aktivitas</p></a></li>
+                        <li class="nav-item"><a class="nav-link" href="/bantuan" data-nav="bantuan"><i class="nav-icon far fa-question-circle"></i><p style="margin-left:5px;">Help Center</p></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2 justify-content-between">
+                        <div class="col">
+                            <h1 class="m-0 text-dark"><b>Beranda</b></h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12">
+
+                            <!-- Survey Alert -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="alert alert-warning">
+                                        <strong>Pemberitahuan Audit Keamanan</strong><br>Administrator sedang meninjau laporan tautan yang masuk. Laporkan tautan mencurigakan melalui menu Lapor ke Admin.
+                                        <a href="#report-admin" class="text-white text-bold">Buka formulir laporan →</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Survey Modal -->
+                            <div class="modal fade" id="modalSurvei">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Survei Kepuasan Pengguna</h4>
+                                            <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                                        </div>
+                                        <form id="survey-form">
+                                            <div class="modal-body">
+                                                <div class="text-center mb-3">
+                                                    Dalam rangka peningkatan kualitas layanan Sistem HamPORTAL, mohon kesediaan Anda untuk mengisi survei kepuasan berikut.
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Seberapa sering anda menggunakan sistem ini?</label><br />
+                                                    <div class="icheck-primary d-inline mr-3"><input type="radio" name="rating" value="1" id="rating-1"><label for="rating-1">1</label></div>
+                                                    <div class="icheck-primary d-inline mr-3"><input type="radio" name="rating" value="2" id="rating-2"><label for="rating-2">2</label></div>
+                                                    <div class="icheck-primary d-inline mr-3"><input type="radio" name="rating" value="3" id="rating-3"><label for="rating-3">3</label></div>
+                                                    <div class="icheck-primary d-inline mr-3"><input type="radio" name="rating" value="4" id="rating-4"><label for="rating-4">4</label></div>
+                                                    <div class="icheck-primary d-inline mr-3"><input type="radio" name="rating" value="5" id="rating-5"><label for="rating-5">5</label></div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Berikan saran atau masukan terhadap sistem ini</label>
+                                                    <textarea class="form-control" name="comment" maxlength="500" rows="3"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-default" data-dismiss="modal">Isi Nanti</button>
+                                                <button type="submit" id="survey-submit" class="btn btn-primary">Submit</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dashboard Layout -->
+                            <div class="tw-flex tw-flex-col md:tw-flex-row tw-font-poppins tw-mb-16 tw-gap-6">
+                                
+                                <!-- Main Column -->
+                                <div class="tw-w-full md:tw-w-2/3 lg:tw-w-3/4 tw-flex tw-flex-col tw-gap-6">
+                                    
+                                    <div class="tw-mb-0">
+                                        <h6 class="tw-text-gray-400 tw-text-xl font-14px">Informasi umum akademik dan kemahasiswaan</h6>
+                                    </div>
+
+                                    <section id="challenge-search" class="portal-panel shadow1">
+  <div class="panel-heading"><h2>Pencarian Global</h2><span class="portal-badge">Layanan Akademik</span></div>
+  <p class="muted">Cari pengumuman dan dokumen di HamPORTAL.</p>
+  <form action="/search" class="search-form"><label class="sr-only" for="global-query">Kata pencarian</label>
+  <input class="form-control" id="global-query" name="q" placeholder="Cari dokumen atau pengumuman..." maxlength="4096" required>
+  <button class="btn btn-primary" type="submit"><i class="fas fa-search" aria-hidden="true"></i> Cari</button></form>
+  <p class="small muted mt-3 mb-0">Dokumentasi layanan: <a href="/api/admin/secret" target="_blank" rel="noopener">Arsip dokumen</a></p>
+</section>
+<section id="listener" class="portal-panel shadow1">
+  <div class="panel-heading"><h2>Log Audit</h2><button id="refresh-loot" class="btn btn-light" type="button">Muat Ulang</button></div>
+  <p class="muted">Aktivitas masuk dari sesi administrator akan tercatat di sini. Log hanya dapat dilihat oleh sesi Anda.</p>
+  <!-- collector: GET /steal?data=<base64> (admin sessions only) -->
+  <pre id="loot-output" tabindex="0" aria-label="Log audit">Menunggu aktivitas...</pre>
+</section>
+<!-- Informasi/Pengumuman -->
+                                    <div class="tw-rounded-2xl tw-py-5 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                        <div class="md:tw-flex md:tw-justify-between tw-items-center">
+                                            <h1 class="text-blue tw-text-2xl tw-font-bold font-18px">Informasi/Pengumuman</h1>
+                                            <a href="/pengumuman" class="tw-float-right md:tw-float-none tw-text-sm tw-bg-gray-100 tw-rounded-3xl tw-px-3 tw-py-1 tw-mt-2 md:tw-mt-0" style="text-decoration:none; color:inherit;">Lihat Semua</a>
+                                        </div>
+                                        <div id="home-render-pengumuman" class="tw-clear-both tw-pt-3">
+                                            <!-- Skeleton Loader -->
+                                            <p class="tw-mt-3 tw-bg-gray-200 tw-h-4 tw-w-60 tw-animate-pulse tw-rounded-md"></p>
+                                            <div class="tw-mt-3">
+                                                <h1 class="tw-bg-purple-200 tw-h-6 tw-w-1/2 tw-animate-pulse tw-mb-4 tw-rounded-md"></h1>
+                                                <p class="tw-mb-3 tw-w-full tw-h-3 tw-animate-pulse tw-bg-gray-200 tw-rounded-md"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Akademik -->
+                                    <div class="tw-rounded-2xl tw-py-5 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                        <div class="tw-mb-5 tw-mt-2">
+                                            <h1 class="tw-text-sp-paragraph tw-text-2xl tw-font-bold font-18px">Akademik</h1>
+                                        </div>
+                                        <!-- RESPONSIVE GRID FOR ACADEMIC CARDS -->
+                                        <div id="home-render-akademik" class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 lg:tw-grid-cols-4 tw-gap-4">
+                                            <!-- Skeleton -->
+                                            <div class="tw-shadow-md tw-py-4 tw-px-5 tw-rounded-2xl">
+                                                <div class="tw-flex tw-justify-between tw-items-center">
+                                                    <h1 class="tw-bg-gray-200 tw-h-10 tw-w-1/2 tw-animate-pulse tw-rounded-md"></h1>
+                                                    <div class="bg-icon_student"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Status SPP -->
+                                    <div class="tw-rounded-2xl tw-py-5 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                        <div class="tw-mb-5 tw-mt-2">
+                                            <h1 class="tw-text-sp-orange font-18px tw-font-bold">Status SPP</h1>
+                                        </div>
+                                        <div id="home-render-spp">
+                                            <!-- Skeleton -->
+                                            <div class="tw-grid tw-grid-cols-2 md:tw-grid-cols-4 tw-gap-4">
+                                                <div>
+                                                    <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm">Total Tagihan</h1>
+                                                    <h1 class="tw-bg-gray-200 tw-h-8 tw-w-full tw-animate-pulse tw-rounded-md tw-mt-2"></h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Beasiswa & Aktivitas (Stack on mobile, side-by-side on desktop) -->
+                                    <div class="tw-flex tw-flex-col md:tw-flex-row tw-gap-6">
+                                        <!-- Beasiswa -->
+                                        <div class="tw-w-full md:tw-w-1/2 tw-rounded-2xl tw-py-5 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                            <div class="tw-mb-5 tw-mt-2">
+                                                <h1 class="tw-text-sp-orange font-18px tw-font-bold">Beasiswa</h1>
+                                            </div>
+                                            <div class="tw-grid tw-grid-cols-3 tw-gap-2 md:tw-gap-4">
+                                                <div class="tw-flex tw-flex-col tw-justify-between">
+                                                    <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm tw-leading-tight">Beasiswa <br> ongoing</h1>
+                                                    <h1 class="tw-mt-2 tw-font-bold font-18px">0</h1>
+                                                </div>
+                                                <div class="tw-flex tw-flex-col tw-justify-between md:tw-pl-4 md:tw-border-l-2 tw-border-gray-200">
+                                                    <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm tw-leading-tight">Beasiswa <br> dilamar</h1>
+                                                    <h1 class="tw-mt-2 tw-font-bold font-18px">0</h1>
+                                                </div>
+                                                <div class="tw-flex tw-flex-col tw-justify-between md:tw-pl-4 md:tw-border-l-2 tw-border-gray-200">
+                                                    <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm tw-leading-tight">Beasiswa <br> dibuka</h1>
+                                                    <h1 class="tw-mt-2 tw-font-bold font-18px">3</h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Aktivitas -->
+                                        <div class="tw-w-full md:tw-w-1/2 tw-rounded-2xl tw-py-5 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                            <div class="tw-mb-5 tw-mt-2">
+                                                <h1 class="tw-text-sp-purple font-18px tw-font-bold">Aktivitas Kampus Merdeka</h1>
+                                            </div>
+                                            <div class="tw-grid tw-grid-cols-3 tw-gap-2 md:tw-gap-4">
+                                                <div class="tw-flex tw-flex-col tw-justify-between">
+                                                    <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm tw-leading-tight">Kegiatan Kompetisi</h1>
+                                                    <h1 class="tw-mt-2 tw-font-bold font-18px">0</h1>
+                                                </div>
+                                                <div class="tw-flex tw-flex-col tw-justify-between md:tw-pl-4 md:tw-border-l-2 tw-border-gray-200">
+                                                    <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm tw-leading-tight">Kegiatan Non-kompetisi</h1>
+                                                    <h1 class="tw-mt-2 tw-font-bold font-18px">2</h1>
+                                                </div>
+                                                <div class="tw-flex tw-flex-col tw-justify-between md:tw-pl-4 md:tw-border-l-2 tw-border-gray-200">
+                                                    <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm tw-leading-tight">Kegiatan Wirausaha</h1>
+                                                    <h1 class="tw-mt-2 tw-font-bold font-18px">0</h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Sidebar Column -->
+                                <div class="tw-w-full md:tw-w-1/3 lg:tw-w-1/4 tw-flex tw-flex-col tw-gap-6">
+                                    
+                                    <section id="report-admin" class="portal-panel shadow1">
+  <h2 class="report-title">Lapor ke Admin</h2><p class="muted">Laporkan tautan yang mencurigakan untuk ditinjau administrator.</p>
+  <form id="report-form"><label for="report-url">Tautan yang dilaporkan</label>
+  <input id="report-url" class="form-control" type="url" placeholder="https://..." maxlength="8192" required>
+  <p class="small muted mt-2">Maksimal 3 laporan per menit. Administrator hanya membuka tautan portal ini.</p>
+  <button id="report-button" class="btn btn-primary w-100" type="submit">Kirim Laporan</button></form>
+  <p id="admin-response" role="status" class="admin-response" hidden></p>
+</section>
+<!-- Jadwal Hari Ini -->
+                                    <div class="tw-rounded-2xl tw-py-6 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                        <div>
+                                            <h1 class="tw-text-sp-paragraph tw-text-2xl tw-font-bold font-18px mb-1">Jadwal Hari Ini</h1>
+                                            <p class="tw-text-sp-muted-text tw-text-sm">20 Oktober 2026</p>
+                                        </div>
+                                        <div id="home-render-jadwal">
+                                            <!-- Skeleton -->
+                                            <div class="tw-mt-5 tw-border tw-border-gray-200 tw-rounded-xl tw-py-3 tw-px-4">
+                                                <h1 class="font-16px tw-bg-gray-500 tw-mb-3 tw-h-6 tw-w-full tw-animate-pulse tw-rounded-md"></h1>
+                                                <div class="tw-flex tw-items-center tw-mb-2 mt-3">
+                                                    <div class="bg-icon_calender tw-mr-2"></div>
+                                                    <h6 class="tw-bg-gray-200 tw-h-4 tw-w-1/3 tw-animate-pulse tw-rounded-md"></h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a href="/akademik/jadwal-kuliah" style="text-decoration:none;">
+                                            <div class="tw-bg-gray-100 tw-py-3 tw-rounded-3xl tw-mt-6 hover:tw-bg-gray-200" style="transition:all 0.2s;">
+                                                <h6 class="tw-text-lg font-14px tw-text-center tw-text-gray-600">Lihat Semua Jadwal</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <!-- Tugas LMS -->
+                                    <div class="tw-rounded-2xl tw-py-6 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                        <h1 class="tw-text-sp-paragraph tw-text-2xl tw-font-bold font-18px">Tugas LMS</h1>
+                                        <div class="js-tugasListRender">
+                                            <!-- Skeleton -->
+                                            <div class="tw-shadow tw-rounded-md tw-py-4 tw-max-w-sm tw-w-full tw-mx-auto tw-mt-4">
+                                                <div class="tw-animate-pulse tw-flex tw-px-4">
+                                                    <div class="tw-rounded-full tw-bg-gray-200 tw-h-12 tw-w-12"></div>
+                                                    <div class="tw-flex-1 tw-space-y-4 tw-py-1 ml-3">
+                                                        <div class="tw-h-4 tw-bg-gray-200 tw-rounded tw-w-3/4"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Kuis LMS -->
+                                    <div class="tw-rounded-2xl tw-py-6 tw-px-6 md:tw-px-9 tw-bg-white shadow1">
+                                        <h1 class="tw-text-sp-paragraph tw-text-2xl tw-font-bold font-18px">Kuis LMS</h1>
+                                        <div class="js-kuisListRender">
+                                            <!-- Skeleton -->
+                                            <div class="tw-shadow tw-rounded-md tw-py-4 tw-max-w-sm tw-w-full tw-mx-auto tw-mt-4">
+                                                <div class="tw-animate-pulse tw-flex tw-px-4">
+                                                    <div class="tw-rounded-full tw-bg-gray-200 tw-h-12 tw-w-12"></div>
+                                                    <div class="tw-flex-1 tw-space-y-4 tw-py-1 ml-3">
+                                                        <div class="tw-h-4 tw-bg-gray-200 tw-rounded tw-w-3/4"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <strong>Copyright &copy; 2026 <a href="/tentang">Ham University</a>.</strong> All rights reserved.
+            <div class="float-right d-none d-sm-inline-block"><b>Versi</b> 20261020.1</div>
+        </footer>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script>
+        // Sidebar Menu Filter
+        function filter(n) {
+            var t = n.toLowerCase();
+            if (t.length > 0) {
+                if ($("#sidebar > ul > li").hide().filter(function() {
+                        return $(this).children("ul").addClass("menu-open"), $(this).children("ul").css("display", "block"), $(this).text().toLowerCase().indexOf($("#dataSearchInput").val().toLowerCase()) !== -1
+                    }).show(), $("#sidebar > ul > li > ul > li").hide().filter(function() {
+                        return $(this).text().toLowerCase().indexOf($("#dataSearchInput").val().toLowerCase()) !== -1
+                    }).show(), $("#tombolSearch").children().hasClass("fa-search")) {
+                    $("#tombolSearch").children().toggleClass("fa-times fa-search");
+                    $("#tombolSearch").on("click", function() {
+                        $("#dataSearchInput").val("");
+                        filter("")
+                    })
+                }
+            } else $("#sidebar > ul > li >ul").removeClass("menu-open"), $("#sidebar > ul > li >ul").css("display", "none"), $("li").show(), $("#tombolSearch").children().hasClass("fa-times") && ($("#tombolSearch").children().toggleClass("fa-times fa-search"), $("#tombolSearch").off("click"))
+        }
+        $("#dataSearchInput").keyup(function() { filter($(this).val()) });
+
+        $('#survey-form').on('submit', function(event) {
+            event.preventDefault();
+            const rating = $(this).find('input[name="rating"]:checked').val();
+            if (!rating) {
+                alert('Pilih tingkat kepuasan terlebih dahulu.');
+                return;
+            }
+            const button = $('#survey-submit');
+            button.prop('disabled', true).text('Mengirim...');
+            setTimeout(function() {
+                $('#modalSurvei').modal('hide');
+                button.prop('disabled', false).text('Submit');
+                event.target.reset();
+                alert('Terima kasih. Masukan Anda sudah kami terima.');
+            }, 500);
+        });
+
+        // Mocking Dashboard API Calls (Simulate AJAX load)
+        $(document).ready(function() {
+            // Pengumuman
+            setTimeout(function() {
+                $('#home-render-pengumuman').html(`
+                    <div class="tw-mt-3">
+                        <h1 class="tw-text-lg tw-font-bold tw-text-gray-800 tw-mb-2">Pengumuman Penting</h1>
+                        <p class="tw-text-sm tw-text-gray-600 tw-mb-3 tw-leading-relaxed">Selamat datang di HamPORTAL. Admin sedang memeriksa laporan tautan pencarian. Akses arsip administrator membutuhkan sesi khusus.</p>
+                        <p class="tw-text-xs tw-text-gray-400">Dipublikasikan: 20 Oktober 2026</p>
+                    </div>
+                `);
+            }, 400);
+
+            // Akademik (4 Cards) - Using CSS Grid now
+            setTimeout(function() {
+                $('#home-render-akademik').html(`
+                    <div class="tw-shadow-md tw-py-4 tw-px-5 tw-rounded-2xl tw-bg-white tw-border tw-border-gray-100">
+                        <div class="tw-flex tw-justify-between tw-items-center">
+                            <div>
+                                <h1 class="tw-text-sm tw-text-gray-500 tw-font-medium">Semester</h1>
+                                <h2 class="tw-text-2xl tw-font-bold tw-text-gray-800">3</h2>
+                            </div>
+                            <div class="bg-icon_student"></div>
+                        </div>
+                    </div>
+                    <div class="tw-shadow-md tw-py-4 tw-px-5 tw-rounded-2xl tw-bg-white tw-border tw-border-gray-100">
+                        <div class="tw-flex tw-justify-between tw-items-center">
+                            <div>
+                                <h1 class="tw-text-sm tw-text-gray-500 tw-font-medium">Matkul Kumulatif</h1>
+                                <h2 class="tw-text-2xl tw-font-bold tw-text-gray-800">12</h2>
+                            </div>
+                            <div class="bg-icon_matkul_kumulatif"></div>
+                        </div>
+                    </div>
+                    <div class="tw-shadow-md tw-py-4 tw-px-5 tw-rounded-2xl tw-bg-white tw-border tw-border-gray-100">
+                        <div class="tw-flex tw-justify-between tw-items-center">
+                            <div>
+                                <h1 class="tw-text-sm tw-text-gray-500 tw-font-medium">SKS Kumulatif</h1>
+                                <h2 class="tw-text-2xl tw-font-bold tw-text-gray-800">48</h2>
+                            </div>
+                            <div class="bg-icon_sks_kumulatif"></div>
+                        </div>
+                    </div>
+                    <div class="tw-shadow-md tw-py-4 tw-px-5 tw-rounded-2xl tw-bg-white tw-border tw-border-gray-100">
+                        <div class="tw-flex tw-justify-between tw-items-center">
+                            <div>
+                                <h1 class="tw-text-sm tw-text-gray-500 tw-font-medium">IPK Terakhir</h1>
+                                <h2 class="tw-text-2xl tw-font-bold tw-text-gray-800">3.75</h2>
+                            </div>
+                            <div class="bg-icon_ipk_terakhir"></div>
+                        </div>
+                    </div>
+                `);
+            }, 600);
+
+            // SPP (Responsive Grid)
+            setTimeout(function() {
+                $('#home-render-spp').html(`
+                    <div class="tw-grid tw-grid-cols-2 md:tw-grid-cols-4 tw-gap-4">
+                        <div class="tw-flex tw-flex-col tw-justify-between">
+                            <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm">Total Tagihan</h1>
+                            <h1 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mt-1">Rp 5.000.000</h1>
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-justify-between md:tw-pl-4 md:tw-border-l-2 tw-border-gray-200">
+                            <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm">Total Pembayaran</h1>
+                            <h1 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mt-1">Rp 5.000.000</h1>
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-justify-between md:tw-pl-4 md:tw-border-l-2 tw-border-gray-200">
+                            <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm">Total Pengembalian</h1>
+                            <h1 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mt-1">Rp 0</h1>
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-justify-between md:tw-pl-4 md:tw-border-l-2 tw-border-gray-200">
+                            <h1 class="tw-font-semibold tw-text-sp-muted-text tw-text-xs md:tw-text-sm">Selisih</h1>
+                            <h1 class="tw-text-xl tw-font-bold tw-text-green-500 tw-mt-1" style="color:#10b981;">Lunas</h1>
+                        </div>
+                    </div>
+                    <div class="tw-mb-0 tw-mt-6">
+                        <h1 class="tw-text-sm tw-text-gray-500">Status: <span class="tw-text-green-600 tw-font-bold" style="color:#059669;">Sudah Lunas</span></h1>
+                    </div>
+                `);
+            }, 500);
+
+            // Jadwal Hari Ini
+            setTimeout(function() {
+                $('#home-render-jadwal').html(`
+                    <div class="tw-mt-5 tw-border tw-border-gray-200 tw-rounded-xl tw-py-3 tw-px-4">
+                        <div>
+                            <h1 class="font-16px tw-font-bold tw-text-gray-800 tw-mb-1">Kalkulus</h1>
+                        </div>
+                        <div>
+                            <h6 class="font-12px tw-text-gray-500 tw-mb-3">Matematika dan Ilmu Pengetahuan Alam</h6>
+                        </div>
+                        <div>
+                            <div class="tw-flex tw-items-center tw-mb-2">
+                                <div class="bg-icon_calender tw-mr-2"></div>
+                                <h6 class="font-14px tw-text-gray-600">Selasa, 20 Okt 2026</h6>
+                            </div>
+                            <div class="tw-flex tw-items-center tw-mb-2">
+                                <div class="bg-icon_oclock tw-mr-2"></div>
+                                <h6 class="font-14px tw-text-gray-600">08:00 - 10:30 WIB</h6>
+                            </div>
+                            <div class="tw-flex tw-items-center">
+                                <div class="bg-icon_map tw-mr-2"></div>
+                                <h6 class="font-14px tw-text-gray-600">Ruang GKU 1</h6>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }, 700);
+
+            // Tugas LMS
+            setTimeout(function() {
+                document.querySelector('.js-tugasListRender').innerHTML = `
+                    <div class="tw-mt-5 tw-border tw-border-gray-200 tw-rounded-xl tw-py-4 tw-px-4">
+                        <div class="tw-flex tw-items-center">
+                            <div class="tw-mr-2 tw-w-2 tw-h-2 tw-rounded-full tw-bg-red-500" style="background-color:#ef4444;"></div>
+                            <h6 class="tw-text-xs tw-text-red-500" style="color:#ef4444;">Terlambat 1 hari</h6>
+                        </div>
+                        <div class="tw-my-1 mt-2">
+                            <h1 class="font-14px tw-text-sp-muted-text tw-truncate">Kalkulus</h1>
+                        </div>
+                        <div class="tw-my-2">
+                            <a href="/lms/newlms/tugas/1" style="text-decoration:none; color:inherit;"><h1 class="font-14px tw-font-bold">Tugas 1 Limit Fungsi</h1></a>
+                        </div>
+                        <div class="tw-flex tw-items-center tw-mb-2">
+                            <div class="bg-icon_calender tw-mr-2"></div>
+                            <h6 class="font-14px tw-text-sp-muted-text">19 Okt 2026</h6>
+                        </div>
+                        <div class="tw-flex tw-items-center tw-mb-2">
+                            <div class="bg-icon_oclock tw-mr-2"></div>
+                            <h6 class="font-14px tw-text-sp-muted-text">23:59 WIB</h6>
+                        </div>
+                    </div>
+                `;
+            }, 800);
+
+            // Kuis LMS
+            setTimeout(function() {
+                document.querySelector('.js-kuisListRender').innerHTML = `
+                    <div class="tw-mt-5 tw-border tw-border-gray-200 tw-rounded-xl tw-py-4 tw-px-4">
+                        <div class="tw-flex tw-items-center">
+                            <div class="tw-mr-2 tw-w-2 tw-h-2 tw-rounded-full tw-bg-sp-muted-text" style="background-color:#666;"></div>
+                            <h6 class="tw-text-xs tw-text-sp-muted-text">3 hari lagi</h6>
+                        </div>
+                        <div class="tw-my-1 mt-2">
+                            <h1 class="font-14px tw-text-sp-muted-text tw-truncate">Fisika Dasar</h1>
+                        </div>
+                        <div class="tw-my-2">
+                            <a href="/lms/evieta/kuis/1" style="text-decoration:none; color:inherit;"><h1 class="font-14px tw-font-bold">Kuis 1 Kinematika</h1></a>
+                        </div>
+                        <div class="tw-flex tw-items-center tw-mb-2">
+                            <div class="bg-icon_calender tw-mr-2"></div>
+                            <h6 class="font-14px tw-text-sp-muted-text">23 Okt 2026</h6>
+                        </div>
+                    </div>
+                `;
+            }, 900);
+        });
+    </script>
+<script src="/assets/challenge.js"></script></body>
+</html>

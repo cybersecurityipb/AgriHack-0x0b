@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Close-up drawing of a flower growing through a crack in the sidewalk">
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="240" fill="#6f6861"/>
+  <rect y="0" width="320" height="8" fill="#777068"/>
+  <rect x="0" y="164" width="320" height="2" fill="#524b45"/>
+  <rect x="204" y="0" width="2" height="240" fill="#524b45"/>
+  <rect x="38" y="86" width="3" height="3" fill="#8a8178"/>
+  <rect x="78" y="42" width="4" height="2" fill="#8a8178"/>
+  <rect x="140" y="24" width="2" height="3" fill="#8a8178"/>
+  <rect x="252" y="60" width="3" height="2" fill="#8a8178"/>
+  <rect x="284" y="136" width="2" height="3" fill="#8a8178"/>
+  <rect x="52" y="200" width="4" height="2" fill="#8a8178"/>
+  <rect x="236" y="212" width="3" height="3" fill="#8a8178"/>
+
+  <path d="M24 18 L58 44 L50 68 L86 92 L78 118 L116 144 L108 172 L146 198 L138 232" fill="none" stroke="#3a3430" stroke-width="10"/>
+  <path d="M28 20 L62 46 L54 70 L90 94 L82 120 L120 146 L112 174 L150 200 L142 232" fill="none" stroke="#4a423c" stroke-width="4"/>
+  <path d="M48 62 l14 -6 M84 112 l16 -4 M116 154 l-14 8 M136 206 l16 -4" fill="none" stroke="#2e2926" stroke-width="3"/>
+
+  <path d="M102 178 C104 150 112 126 128 108" fill="none" stroke="#3f7a45" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 146 C98 140 92 128 96 120 C108 122 116 132 116 142" fill="#4f9a55"/>
+  <path d="M118 128 C132 120 142 122 146 130 C138 140 126 140 118 134" fill="#5aaa5e"/>
+  <path d="M124 112 C120 102 122 96 128 92" fill="none" stroke="#3f7a45" stroke-width="4"/>
+
+  <rect x="118" y="78" width="10" height="16" fill="#ffd36e"/>
+  <rect x="128" y="72" width="14" height="10" fill="#ffe58a"/>
+  <rect x="142" y="78" width="10" height="16" fill="#ffd36e"/>
+  <rect x="128" y="88" width="14" height="10" fill="#f6c85f"/>
+  <rect x="124" y="82" width="22" height="12" fill="#ffb86b"/>
+  <rect x="132" y="86" width="6" height="6" fill="#8b5a2b"/>
+
+  <path d="M172 154 C184 144 200 146 206 158 C198 170 180 170 172 158 Z" fill="#4f9a55"/>
+  <rect x="182" y="150" width="14" height="10" rx="4" fill="#ff5a5a"/>
+  <rect x="180" y="156" width="4" height="4" fill="#2e2926"/>
+  <rect x="194" y="156" width="4" height="4" fill="#2e2926"/>
+  <rect x="186" y="153" width="3" height="3" fill="#2e2926"/>
+  <rect x="190" y="158" width="3" height="3" fill="#2e2926"/>
+  <rect x="186" y="147" width="6" height="4" fill="#2e2926"/>
+  <rect x="182" y="158" width="2" height="3" fill="#2e2926"/>
+  <rect x="196" y="158" width="2" height="3" fill="#2e2926"/>
+
+  <path d="M70 208 l14 -10 6 10 -8 12z" fill="#66c9ff" opacity=".65"/>
+  <path d="M72 209 l10 -7 4 7 -6 8z" fill="#c9efff" opacity=".55"/>
+
+  <path d="M150 214 l8 -6 4 4 -6 5z" fill="#2e2926"/>
+  <rect x="158" y="208" width="2" height="2" fill="#2e2926"/>
+  <rect x="162" y="210" width="2" height="2" fill="#2e2926"/>
+  <rect x="157" y="206" width="2" height="2" fill="#2e2926"/>
+  <rect x="154" y="204" width="2" height="2" fill="#2e2926"/>
+
+  <rect width="320" height="240" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Pixel study of a desk lamp, a mug, and a pencil">
+  <rect width="320" height="240" fill="#120f22"/>
+  <rect y="180" width="320" height="60" fill="#1b1530"/>
+  <rect y="180" width="320" height="2" fill="#3b3263"/>
+
+  <rect x="24" y="154" width="272" height="10" fill="#493b80"/>
+  <rect x="36" y="164" width="8" height="50" fill="#2b2143"/>
+  <rect x="276" y="164" width="8" height="50" fill="#2b2143"/>
+
+  <polygon points="178,86 218,86 276,180 128,180" fill="#ffe58a" opacity=".09"/>
+
+  <rect x="142" y="144" width="56" height="8" fill="#2b2143"/>
+  <rect x="148" y="136" width="8" height="10" fill="#6b5cad"/>
+  <rect x="152" y="104" width="6" height="34" fill="#6b5cad"/>
+  <rect x="154" y="96" width="34" height="6" fill="#6b5cad" transform="rotate(-18 171 99)"/>
+  <rect x="184" y="76" width="6" height="24" fill="#6b5cad"/>
+
+  <g transform="rotate(-10 211 78)">
+    <polygon points="184,64 240,64 252,88 172,88" fill="#f6c85f"/>
+    <rect x="192" y="60" width="40" height="5" fill="#ffd36e"/>
+    <polygon points="172,88 252,88 248,94 176,94" fill="#e0a94c"/>
+    <rect x="196" y="90" width="32" height="3" fill="#fff3c4"/>
+    <polygon points="188,68 198,68 188,86 180,86" fill="#ffe9a8"/>
+  </g>
+
+  <rect x="72" y="128" width="34" height="26" fill="#f3efff"/>
+  <rect x="106" y="134" width="8" height="12" fill="#f3efff"/>
+  <rect x="110" y="138" width="4" height="4" fill="#1b1530"/>
+  <rect x="78" y="134" width="22" height="3" fill="#ff79b0"/>
+
+  <path d="M82 122 q4 -8 0 -14" fill="none" stroke="#cfc7f0" stroke-width="2" opacity=".4"/>
+  <path d="M94 120 q4 -8 0 -16" fill="none" stroke="#cfc7f0" stroke-width="2" opacity=".3"/>
+
+  <rect x="238" y="146" width="54" height="4" fill="#ffe58a" transform="rotate(-8 265 148)"/>
+  <rect x="282" y="142" width="10" height="4" fill="#ff79b0" transform="rotate(-8 287 144)"/>
+
+  <ellipse cx="211" cy="86" rx="56" ry="20" fill="#ffe58a" opacity=".08"/>
+  <ellipse cx="222" cy="180" rx="72" ry="8" fill="#ffd36e" opacity=".12"/>
+</svg>

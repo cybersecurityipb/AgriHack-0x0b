@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HamPORTAL | Masuk</title>
+    <link rel="icon" href="/assets/avatar.svg">
+    <link rel="stylesheet" href="/assets/fonts/poppins.css">
+    <link rel="stylesheet" href="/assets/login.css">
+</head>
+
+<body class="login-page">
+    <main class="login-layout">
+        <section class="login-visual" aria-label="Selamat Datang di HamPORTAL">
+            <div class="welcome-copy">
+                <span class="welcome-line">Selamat Datang</span>
+                <span class="welcome-line welcome-line-2">di <span class="welcome-accent">HamPORTAL</span></span>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-card">
+                <h1 class="login-title">Login HamPORTAL</h1>
+
+                <p id="login-error" class="login-error" role="alert" hidden></p>
+                <p id="login-notice" class="login-notice" role="status" hidden></p>
+
+                <form action="/login" method="post" class="login-form">
+                    <div class="field field-username">
+                        <label for="username">ID Pengguna</label>
+                        <input id="username" name="username" type="text" placeholder="Username"
+                            autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+                    </div>
+
+                    <div class="field field-password">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" placeholder="Password"
+                            autocomplete="current-password" required>
+                    </div>
+
+                    <div class="remember-row">
+                        <label class="remember" for="remember">
+                            <input id="remember" type="checkbox" name="remember" value="1">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <div class="forgot-row">
+                        <a class="forgot" href="mailto:helpdesk@ham-university.example?subject=Reset%20Kata%20Sandi%20HamPORTAL">Lupa Kata Sandi?</a>
+                    </div>
+
+                    <button class="login-button" type="submit">Masuk</button>
+                </form>
+
+                <p class="login-version">Versi 20261020.1</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const error = document.getElementById('login-error');
+        const notice = document.getElementById('login-notice');
+        if (params.has('error')) {
+            error.hidden = false;
+            error.textContent = 'ID Pengguna atau password salah.';
+        }
+        if (params.get('logout') === '1') {
+            notice.hidden = false;
+            notice.textContent = 'Anda telah keluar dari sesi.';
+        }
+    </script>
+</body>
+
+</html>

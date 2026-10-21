@@ -1,0 +1,72 @@
+body.cing {
+    --ink: #3d3227;
+    --muted: #86745f;
+    --paper: #fff9ed;
+    --paper-2: #fffdf7;
+    --peach: #ffc27a;
+    --pink: #ffb4c8;
+    --lilac: #d8c7ff;
+    --sky: #b9e7ff;
+    --lemon: #ffe58a;
+    --mint: #c8ebcb;
+    --line: #5b4632;
+    --shadow: 4px 4px 0 rgba(91, 70, 50, .18);
+    background-color: #f8efd9;
+    background-image:
+        radial-gradient(circle at 16px 16px, rgba(91, 70, 50, .06) 2px, transparent 2.5px);
+    background-size: 32px 32px;
+}
+body.cing .site-head {
+    background: #fffdf7;
+    border-style: double;
+    border-width: 6px;
+}
+body.cing .site-title { color: #4b3a2a; }
+body.cing .nav { background: #fffdf7; }
+body.cing .nav a[aria-current="page"] { background: #ffc27a; }
+body.cing .panel { border-style: double; border-width: 5px; }
+
+.cing-hero {
+    text-align: center;
+    padding: 9px 0 4px;
+}
+.cing-cat {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #5b4632;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #fff8e9, #ffe0a3);
+    box-shadow: 0 0 0 8px #fffdf7, 0 0 0 10px #5b4632;
+}
+.cing-cat svg { width: 112px; height: 112px; }
+.cing-rule {
+    border: 0;
+    border-top: 2px dashed #cdb998;
+    margin: 18px 0;
+}
+.cing-business {
+    font-family: var(--terminal);
+    font-size: 1.2rem;
+    line-height: 1.35;
+    text-align: center;
+    color: #5b4632;
+}
+.cing-photo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+}
+.cing-photo .photo-card {
+    background: #fffdf7;
+    transform: rotate(var(--tilt, 0deg));
+}
+.cing-photo .photo-card:nth-child(2n) { --tilt: 1.5deg; }
+.cing-photo .photo-card:nth-child(3n) { --tilt: -1.2deg; }
+.cing-photo .figure-placeholder { min-height: 120px; background: linear-gradient(135deg, #ffe7b8, #fff8e8); }
+.cing-list { list-style: none; padding: 0; margin: 0; }
+.cing-list li { padding: 8px 0; border-bottom: 1px dashed #e2d4bd; }
+.cing-list li:last-child { border-bottom: 0; }
+.cing-list li::before { content: '🐾'; margin-right: 8px; }

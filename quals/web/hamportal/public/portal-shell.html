@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{TITLE}} - HamPORTAL</title>
+    <link rel="icon" href="/assets/avatar.svg">
+    <link rel="stylesheet" href="/assets/fonts/poppins.css">
+    <link rel="stylesheet" href="/assets/vendor/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome.min.css">
+    <link rel="stylesheet" href="/assets/portal.css">
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed" data-page="{{PAGE}}">
+    <div class="wrapper">
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" aria-label="Buka atau tutup navigasi" href="#"><i class="fas fa-bars"></i></a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link px-2" data-toggle="dropdown" href="#" aria-expanded="false" aria-label="Aplikasi">
+                        <i class="far fa-compass" style="font-size: 1.5rem"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style="max-height: 400px; overflow-y: auto; width: 450px !important;">
+                        <div class="dropdown-divider"></div>
+                        <span class="dropdown-item dropdown-header">Aplikasi</span>
+                        <div class="row mx-0">
+                            <a class="dropdown-item col-4 app-link-grid" href="/bantuan"><i class="fas fa-question-circle gradient-purple"></i>Help Center</a>
+                            <a class="dropdown-item col-4 app-link-grid" href="/aktivitas"><i class="fas fa-clipboard-list gradient-purple"></i>Aktivitas</a>
+                            <a class="dropdown-item col-4 app-link-grid" href="/ssc"><i class="fas fa-envelope gradient-purple"></i>SSC</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <span class="dropdown-item dropdown-header">LMS</span>
+                        <div class="row mx-0">
+                            <a class="dropdown-item col-4 app-link-grid" href="/lms/newlms"><i class="fas fa-chalkboard-teacher gradient-purple"></i>NewLMS</a>
+                            <a class="dropdown-item col-4 app-link-grid" href="/lms/evieta"><i class="fas fa-chalkboard-teacher gradient-purple"></i>Evieta</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-2" href="/pesan" aria-label="Pesan">
+                        <i class="far fa-comments" style="font-size: 1.5rem"></i>
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown mr-1">
+                    <a class="nav-link px-2" data-toggle="dropdown" href="#" aria-label="Notifikasi">
+                        <i class="far fa-bell" style="font-size: 1.5rem"></i>
+                        {{NOTIF_BADGE}}
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                        <span class="dropdown-item dropdown-header">Notifikasi Terbaru</span>
+                        <div class="dropdown-divider"></div>
+                        <a href="/notifikasi" class="dropdown-item notification-menu-item">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-chart-line text-primary mt-1 mr-2"></i>
+                                <div>
+                                    <b class="d-block">Nilai Kalkulus II telah dipublikasikan</b>
+                                    <small class="text-muted">19 Oktober 2026</small>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/notifikasi" class="dropdown-item notification-menu-item">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-calendar-alt text-warning mt-1 mr-2"></i>
+                                <div>
+                                    <b class="d-block">Jadwal UTS semester ganjil tersedia</b>
+                                    <small class="text-muted">18 Oktober 2026</small>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/notifikasi" class="dropdown-item notification-menu-item">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-award text-success mt-1 mr-2"></i>
+                                <div>
+                                    <b class="d-block">Pendaftaran beasiswa prestasi dibuka</b>
+                                    <small class="text-muted">10 Oktober 2026</small>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item dropdown-footer" href="/notifikasi">Lihat Semua Notifikasi</a>
+                    </div>
+                </li>
+
+                <li class="d-flex nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarUserMenuLink" data-toggle="dropdown">
+                        <img src="/assets/avatar.svg" class="header-avatar shadow1 d-inline-block mr-2" alt="Foto profil">
+                        <div class="d-none d-md-inline-block align-middle" style="margin-bottom:-5px;">
+                            <b class="d-block navbar-username">{{NAME}}</b>
+                            <small class="navbar-nim">{{NIM}}</small>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="/biodata"><i class="fa fa-user-alt"></i> Biodata</a>
+                        <a class="dropdown-item" href="/ubah-password"><i class="fa fa-key"></i> Ubah Password</a>
+                        <a class="dropdown-item" href="/logout"><i class="fa fa-sign-out-alt"></i> Keluar</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <aside class="main-sidebar sidebar-light-primary elevation-6">
+            <a href="/" class="brand-link text-center">
+                <p class="brand-text font-weight-bold mb-0"><span class="text-purple">Ham</span>PORTAL</p>
+            </a>
+
+            <div class="sidebar">
+                <nav id="sidebar" class="mt-2">
+                    <form id="sidebar-filter-menu" class="sidebar-form mb-3 mt-3 ml-1" onsubmit="return false;">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="dataSearchInput" placeholder="Cari Menu..." aria-label="Cari menu">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="tombolSearch"><i class="fa fa-search"></i></span>
+                            </div>
+                        </div>
+                    </form>
+
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                        <li class="nav-item">
+                            <a href="/" class="d-flex nav-link" data-nav="beranda">
+                                <i class="nav-icon fas fa-home"></i>
+                                <p style="margin-left:5px;">Beranda</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="d-flex nav-link">
+                                <i class="nav-icon fas fa-book"></i>
+                                <p style="margin-left:5px;">Akademik <i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a class="nav-link" href="/akademik/jadwal-kuliah" data-nav="jadwal-kuliah"><i class="nav-icon far fa-circle"></i><p>Jadwal Kuliah</p></a></li>
+                                <li class="nav-item"><a class="nav-link" href="/akademik/jadwal-ujian" data-nav="jadwal-ujian"><i class="nav-icon far fa-circle"></i><p>Jadwal Ujian</p></a></li>
+                                <li class="nav-item"><a class="nav-link" href="/akademik/rekapitulasi-studi" data-nav="rekap-studi"><i class="nav-icon far fa-circle"></i><p>Rekapitulasi Studi</p></a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="d-flex nav-link">
+                                <i class="nav-icon fas fa-clipboard-list"></i>
+                                <p style="margin-left:5px;">Rencana Studi <i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a class="nav-link" href="/rencana-studi/perwalian" data-nav="perwalian"><i class="nav-icon far fa-circle"></i><p>Perwalian</p></a></li>
+                                <li class="nav-item"><a class="nav-link" href="/rencana-studi/krs" data-nav="krs"><i class="nav-icon far fa-circle"></i><p>Pengisian KRS</p></a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="d-flex nav-link" href="/kemahasiswaan" data-nav="kemahasiswaan">
+                                <i class="nav-icon fas fa-user-graduate"></i>
+                                <p style="margin-left:5px;">Kemahasiswaan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/spp" data-nav="spp">
+                                <i class="nav-icon fas fa-money-bill-wave"></i>
+                                <p style="margin-left:5px;">SPP</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-header">LAYANAN</li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/notifikasi" data-nav="notifikasi">
+                                <i class="nav-icon far fa-bell"></i>
+                                <p style="margin-left:5px;">Notifikasi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/pengumuman" data-nav="pengumuman">
+                                <i class="nav-icon fas fa-bullhorn"></i>
+                                <p style="margin-left:5px;">Pengumuman</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/aktivitas" data-nav="aktivitas">
+                                <i class="nav-icon fas fa-history"></i>
+                                <p style="margin-left:5px;">Aktivitas</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/bantuan" data-nav="bantuan">
+                                <i class="nav-icon far fa-question-circle"></i>
+                                <p style="margin-left:5px;">Help Center</p>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="content-wrapper">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <h1 class="m-0 text-dark"><b>{{TITLE}}</b></h1>
+                        </div>
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right">
+                                <li class="breadcrumb-item"><a href="/">Beranda</a></li>
+                                <li class="breadcrumb-item active">{{TITLE}}</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="content">
+                <div class="container-fluid">
+                    {{CONTENT}}
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <strong>Copyright &copy; 2026 <a href="/tentang">Ham University</a>.</strong> All rights reserved.
+            <div class="float-right d-none d-sm-inline-block"><b>Versi</b> 20261020.1</div>
+        </footer>
+    </div>
+
+    <script src="/assets/vendor/jquery.min.js"></script>
+    <script src="/assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/assets/vendor/adminlte.min.js"></script>
+    <script src="/assets/portal.js"></script>
+</body>
+
+</html>

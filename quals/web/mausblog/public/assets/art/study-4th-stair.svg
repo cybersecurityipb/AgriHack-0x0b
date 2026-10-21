@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Pixel study of a library staircase with a creaking fourth step">
+  <rect width="320" height="240" fill="#120f22"/>
+  <rect x="8" y="24" width="28" height="176" fill="#241b3a"/>
+  <rect x="284" y="24" width="28" height="176" fill="#241b3a"/>
+  <rect x="8" y="24" width="28" height="4" fill="#493b80"/>
+  <rect x="284" y="24" width="28" height="4" fill="#493b80"/>
+
+  <rect x="12" y="42" width="6" height="22" fill="#ff79b0"/>
+  <rect x="19" y="38" width="5" height="26" fill="#66c9ff"/>
+  <rect x="25" y="46" width="7" height="18" fill="#ffe58a"/>
+  <rect x="12" y="78" width="8" height="26" fill="#9a8bd4"/>
+  <rect x="21" y="74" width="5" height="30" fill="#ffd36e"/>
+  <rect x="27" y="82" width="5" height="22" fill="#7f6cff"/>
+  <rect x="12" y="118" width="6" height="24" fill="#66c9ff"/>
+  <rect x="19" y="114" width="7" height="28" fill="#ff79b0"/>
+  <rect x="27" y="122" width="5" height="20" fill="#ffe58a"/>
+
+  <rect x="288" y="44" width="6" height="24" fill="#ffe58a"/>
+  <rect x="295" y="40" width="5" height="28" fill="#ff79b0"/>
+  <rect x="301" y="48" width="7" height="20" fill="#66c9ff"/>
+  <rect x="288" y="82" width="7" height="24" fill="#9a8bd4"/>
+  <rect x="296" y="78" width="5" height="28" fill="#ffd36e"/>
+  <rect x="302" y="86" width="6" height="20" fill="#7f6cff"/>
+  <rect x="288" y="120" width="5" height="22" fill="#ff79b0"/>
+  <rect x="294" y="116" width="7" height="26" fill="#66c9ff"/>
+  <rect x="302" y="124" width="6" height="18" fill="#ffe58a"/>
+
+  <rect x="30" y="198" width="62" height="8" fill="#6b4a2a"/>
+  <rect x="30" y="206" width="62" height="14" fill="#4a3222"/>
+  <rect x="92" y="180" width="62" height="8" fill="#6b4a2a"/>
+  <rect x="92" y="188" width="62" height="32" fill="#4a3222"/>
+  <rect x="154" y="162" width="62" height="8" fill="#6b4a2a"/>
+  <rect x="154" y="170" width="62" height="50" fill="#4a3222"/>
+  <rect x="216" y="144" width="62" height="8" fill="#6b4a2a"/>
+  <rect x="216" y="152" width="62" height="68" fill="#4a3222"/>
+  <rect x="278" y="136" width="36" height="8" fill="#6b4a2a"/>
+
+  <rect x="216" y="144" width="62" height="8" fill="#8a5a3a"/>
+  <rect x="216" y="152" width="62" height="68" fill="none" stroke="#ff79b0" stroke-opacity=".22" stroke-width="2"/>
+  <rect x="222" y="152" width="50" height="3" fill="#ff79b0" opacity=".22"/>
+  <rect x="216" y="140" width="62" height="4" fill="#ff79b0" opacity=".75"/>
+  <rect x="222" y="142" width="50" height="2" fill="#ffd1e1" opacity=".9"/>
+  <path d="M238 132 q9 -12 18 0" fill="none" stroke="#ff79b0" stroke-width="2" opacity=".8"/>
+  <path d="M232 124 q15 -18 30 0" fill="none" stroke="#ff79b0" stroke-width="1.5" opacity=".5"/>
+  <circle cx="247" cy="147" r="5" fill="#ff79b0" opacity=".14"/>
+  <path d="M252 144 l7 9 -5 7 8 6" fill="none" stroke="#0b0914" stroke-width="2"/>
+
+  <path d="M36 132 L286 102" fill="none" stroke="#6b5cad" stroke-width="4"/>
+  <rect x="42" y="128" width="4" height="74" fill="#493b80"/>
+  <rect x="104" y="120" width="4" height="64" fill="#493b80"/>
+  <rect x="166" y="112" width="4" height="54" fill="#493b80"/>
+  <rect x="228" y="104" width="4" height="44" fill="#493b80"/>
+  <rect x="282" y="98" width="4" height="40" fill="#493b80"/>
+
+  <polygon points="216,136 278,136 278,148 216,148" fill="#ffe58a" opacity=".05"/>
+  <rect x="64" y="58" width="3" height="3" fill="#f3efff" opacity=".4"/>
+  <rect x="250" y="76" width="2" height="2" fill="#f3efff" opacity=".45"/>
+  <rect x="190" y="52" width="2" height="2" fill="#f3efff" opacity=".3"/>
+</svg>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a room</title>
+    <meta name="robots" content="noindex">
+    <style>
+        @font-face {
+            font-family: 'Terminal';
+            src: url('/assets/fonts/VT323-Regular.ttf') format('truetype');
+            font-display: swap;
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #050505;
+            color: #d8d4c8;
+            font-family: 'Terminal', 'Courier New', monospace;
+        }
+        body {
+            display: grid;
+            place-items: center;
+            padding: 8vw;
+            background:
+                radial-gradient(ellipse at 50% 40%, rgba(90, 24, 24, .18), transparent 60%),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 4px),
+                #050505;
+        }
+        main { max-width: 760px; }
+        h1 {
+            margin: 0 0 28px;
+            font-size: clamp(2.2rem, 8vw, 5.2rem);
+            line-height: .9;
+            font-weight: 400;
+            letter-spacing: -.03em;
+            color: #f0eadb;
+        }
+        p { font-size: clamp(1.2rem, 2.8vw, 1.65rem); line-height: 1.35; margin: 0 0 18px; }
+        .small { color: #6f6960; font-size: 1.05rem; }
+        a { color: #a78b8b; }
+        a:hover { color: #e5b7b7; }
+        .blink { animation: blink 3s steps(2, end) infinite; }
+        @keyframes blink { 50% { opacity: .2; } }
+        .door {
+            width: 34px;
+            height: 55px;
+            border: 2px solid #4a3a3a;
+            margin: 30px 0;
+            position: relative;
+            background: #0d0b0b;
+        }
+        .door::after {
+            content: '';
+            position: absolute;
+            right: 4px;
+            top: 28px;
+            width: 3px;
+            height: 3px;
+            background: #6f5a3a;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>you have been here before.</h1>
+        <p>the room is smaller now. the walls are doing their best.</p>
+        <p>there is no door. there is only the shape of one, and the place where your hand remembers it.</p>
+        <div class="door" aria-hidden="true"></div>
+        <p class="small blink">do not tell ley you found this.</p>
+        <p class="small"><a href="/sites/joe/links.html">← back to joe's links</a></p>
+    </main>
+</body>
+</html>

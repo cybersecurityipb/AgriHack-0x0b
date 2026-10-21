@@ -1,0 +1,9 @@
+small doors — old preview notes
+
+The old preview page used to load project notes from this folder.
+It still works. I never removed it because some links from 2024 point here.
+
+The archive note is in the private folder next to this one. The preview won't
+load it directly. I should probably delete this endpoint before the zine fair.
+
+— ley

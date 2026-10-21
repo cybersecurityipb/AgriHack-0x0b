@@ -1,0 +1,16 @@
+# One instance per team. For CTFd-whale (dynamic per-team containers), point
+# the challenge's Docker config at this file; it injects FLAG itself.
+# For a manual spin-up per team, override FLAG/PUBLIC_ORIGIN/the host port:
+#   docker compose -p team-<id> -f docker-compose.yml up -d
+services:
+  hamportal:
+    build: .
+    cap_add:
+      - SYS_ADMIN # lets Chromium's own sandbox run (no --no-sandbox in bot.js)
+    environment:
+      - FLAG=agrihack{replace_with_a_unique_event_flag}
+      - PUBLIC_ORIGIN=${PUBLIC_ORIGIN:-}
+      - PLAYER_USERNAME=${PLAYER_USERNAME:-curiousjalvin}
+      - PLAYER_PASSWORD=${PLAYER_PASSWORD:-aduhenakbanget!}
+    ports:
+      - "3000/tcp"

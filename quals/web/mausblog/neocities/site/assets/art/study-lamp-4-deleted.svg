@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="A deleted lamp study, reduced to a dark ghost and a red cross">
+  <rect width="320" height="240" fill="#0b0914"/>
+  <rect x="18" y="18" width="284" height="204" fill="none" stroke="#3b3263" stroke-dasharray="6 6"/>
+
+  <g opacity=".2">
+    <polygon points="126,88 194,88 242,218 78,218" fill="#cfc7f0" opacity=".2"/>
+    <rect x="132" y="58" width="56" height="8" fill="#cfc7f0"/>
+    <rect x="124" y="66" width="72" height="14" fill="#cfc7f0"/>
+    <rect x="116" y="80" width="88" height="8" fill="#cfc7f0"/>
+    <rect x="157" y="88" width="6" height="106" fill="#cfc7f0"/>
+    <rect x="132" y="194" width="56" height="8" fill="#cfc7f0"/>
+    <rect x="124" y="200" width="72" height="6" fill="#cfc7f0"/>
+  </g>
+
+  <rect x="24" y="94" width="272" height="2" fill="#ff5a7a" opacity=".25"/>
+  <rect x="24" y="118" width="272" height="1" fill="#ff5a7a" opacity=".2"/>
+  <rect x="24" y="152" width="272" height="3" fill="#ff5a7a" opacity=".15"/>
+  <rect x="88" y="56" width="144" height="2" fill="#ff5a7a" opacity=".18"/>
+
+  <path d="M110 58 L210 190 M210 58 L110 190" stroke="#ff5a7a" stroke-width="6" opacity=".3"/>
+
+  <rect x="118" y="194" width="84" height="20" fill="#ff5a7a" opacity=".12"/>
+  <text x="160" y="209" text-anchor="middle" font-family="monospace" font-size="12" fill="#ff5a7a" opacity=".8">deleted</text>
+</svg>
