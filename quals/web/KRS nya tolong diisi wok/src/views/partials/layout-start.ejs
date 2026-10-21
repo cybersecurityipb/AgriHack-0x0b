@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <title><%= typeof title !== 'undefined' ? title + ' — SIAKAD Universitas Jomokerto' : 'SIAKAD Universitas Jomokerto' %></title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead__brand">
+      <%- include('seal', { id: 'head', size: 40, tone: 'gold' }) %>
+      <div class="masthead__wordmark">
+        <span class="masthead__eyebrow">Sistem Informasi Akademik</span>
+        <span class="masthead__title">SIAKAD &mdash; Universitas Jomokerto</span>
+      </div>
+    </div>
+    <div class="masthead__user">
+      <div class="masthead__user-info">
+        <span class="masthead__user-name"><%= student.full_name %></span>
+        <span class="masthead__user-nim"><%= student.nim %> &middot; <%= student.program_studi %></span>
+      </div>
+      <a class="masthead__logout" href="/logout">Keluar</a>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="breadcrumb">
+    <ol>
+      <% (typeof breadcrumbs !== 'undefined' ? breadcrumbs : [{label:'Beranda', href:'/'}]).forEach(function(b, i){ %>
+        <li>
+          <% if (b.href) { %><a href="<%= b.href %>"><%= b.label %></a><% } else { %><span><%= b.label %></span><% } %>
+        </li>
+      <% }) %>
+    </ol>
+    <span class="breadcrumb-bar__period">Periode KRS Ganjil 2026/2027 &middot; dibuka s.d. 20 Agustus 2026</span>
+  </nav>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <nav class="sidebar__nav">
+        <a class="sidebar__link <%= active==='dashboard' ? 'is-active' : '' %>" href="/">Dashboard</a>
+        <a class="sidebar__link <%= active==='krs' ? 'is-active' : '' %>" href="/krs">KRS</a>
+        <a class="sidebar__link <%= active==='khs' ? 'is-active' : '' %>" href="/khs">KHS</a>
+        <a class="sidebar__link <%= active==='jadwal' ? 'is-active' : '' %>" href="/jadwal">Jadwal</a>
+        <a class="sidebar__link <%= active==='matakuliah' ? 'is-active' : '' %>" href="/matakuliah">Mata Kuliah</a>
+        <a class="sidebar__link <%= active==='pengajuan' ? 'is-active' : '' %>" href="/pengajuan">Pengajuan</a>
+        <a class="sidebar__link <%= active==='profil' ? 'is-active' : '' %>" href="/profil">Profil</a>
+      </nav>
+      <div class="sidebar__foot">
+        <span>Dosen PA</span>
+        <strong><%= student.dosen_pa %></strong>
+      </div>
+    </aside>
+
+    <main class="content">

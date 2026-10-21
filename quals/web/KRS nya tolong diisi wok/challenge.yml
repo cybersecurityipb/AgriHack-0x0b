@@ -1,0 +1,28 @@
+name: KRS nya kapan disetujui wok?
+author: Karyzrus
+category: Web Exploitation
+description: |
+  Kampus Raja Ngawi baru saja membuka periode pengisian KRS. Beberapa mata kuliah memiliki prasyarat dan kuota terbatas. Katanya, semua aturan sudah diterapkan di sistem. Coba buktikan sendiri.
+
+  Login akun:
+  NIM: 23140010
+  Password: Mahasiswa#2026
+
+value: 500
+type: standard
+state: hidden
+flags:
+  - "agrihack{w0i_l4h_c1k_1n1_k0k_m4l4h_r3u53_504l_1tf35t_ng4wur_l0h_y4_t4p1_y4ud4h_l4h_y4ng_p3nt1ng_kr5_d11s1_w0kk}"
+solution: writeup/WRITEUP.md
+topics:
+  - business logic
+  - authorization
+  - token validation
+tags:
+  - web
+  - business-logic
+hints:
+  - "Lihat request apa saja yang terjadi saat membuka detail mata kuliah dan menekan \"Ambil Kelas\"."
+  - "Ada endpoint yang memvalidasi kelayakan sebelum enroll. Apa sebenarnya yang diikat oleh hasil validasi itu?"
+  - "Kamu eligible untuk satu mata kuliah. Bukti eligible itu dipakai untuk mata kuliah lain loh."
+version: "0.1"

@@ -1,0 +1,45 @@
+<%- include('partials/layout-start', { title: 'Mata Kuliah', active: 'matakuliah', breadcrumbs: [{label:'Beranda', href:'/'}, {label:'Mata Kuliah'}] }) %>
+
+<div class="page-header">
+  <h1>Katalog Mata Kuliah</h1>
+  <p>Daftar mata kuliah yang ditawarkan pada Semester Ganjil 2026/2027.</p>
+</div>
+
+<div class="card" style="padding:0;">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Mata Kuliah</th>
+        <th class="num">SKS</th>
+        <th class="num">Smt</th>
+        <th>Prasyarat</th>
+        <th>Kuota</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% courses.forEach(function(c){ %>
+        <tr>
+          <td><%= c.kode %></td>
+          <td><%= c.nama %></td>
+          <td class="num"><%= c.sks %></td>
+          <td class="num"><%= c.semester %></td>
+          <td><%= c.prasyarat_nama || '—' %></td>
+          <td><%= c.kuota_terisi %>/<%= c.kuota_total %></td>
+          <td>
+            <% if (c.enrolled) { %>
+              <span class="badge badge--green">Sudah Diambil</span>
+            <% } else { %>
+              <span class="badge badge--muted">Belum Diambil</span>
+            <% } %>
+          </td>
+          <td><a class="btn btn--outline btn--sm" href="/matakuliah/<%= c.id %>">Lihat Detail</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/layout-end') %>

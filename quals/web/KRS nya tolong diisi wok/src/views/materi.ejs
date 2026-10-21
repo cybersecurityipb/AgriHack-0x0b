@@ -1,0 +1,43 @@
+<%- include('partials/layout-start', { title: materi.title, active: 'matakuliah', breadcrumbs: [{label:'Beranda', href:'/'}, {label:'Mata Kuliah', href:'/matakuliah'}, {label: course.nama, href: '/matakuliah/' + course.id}, {label: materi.title}] }) %>
+
+<div class="doc-sheet">
+  <div class="doc-sheet__watermark">
+    <%- include('partials/seal', { id: 'wm', size: 380, tone: 'ghost' }) %>
+  </div>
+
+  <div class="doc-sheet__header">
+    <%- include('partials/seal', { id: 'dochead', size: 52, tone: 'ink' }) %>
+    <h1><%= course.nama %></h1>
+    <p><%= course.kode %> &middot; Fakultas Ilmu Komputer &middot; Universitas Jomokerto</p>
+  </div>
+
+  <div class="doc-sheet__body">
+    <% if (materi.kind === 'note') { %>
+      <% if (materi.title.indexOf('Pertemuan 1') === 0 || materi.title.includes('Pertemuan 1')) { %>
+        <h2>Pengantar Keamanan Aplikasi Web</h2>
+        <p>Pertemuan ini membahas gambaran umum kerentanan aplikasi web modern, perbedaan antara kerentanan teknis (seperti injection dan XSS) dengan <em>business logic flaw</em> yang muncul dari asumsi keliru dalam alur bisnis suatu sistem.</p>
+        <p>Mahasiswa diharapkan memahami bahwa validasi di sisi klien tidak pernah bisa dipercaya sepenuhnya, dan bahwa setiap keputusan otorisasi yang penting wajib diverifikasi ulang di sisi server.</p>
+      <% } else { %>
+        <h2>OWASP Top 10 &amp; Business Logic Flaw</h2>
+        <p>Materi ini mengulas kategori OWASP Top 10 secara singkat, kemudian berfokus pada kerentanan yang tidak tercakup checklist standar: kesalahan logika bisnis. Studi kasus meliputi token otorisasi yang tidak terikat pada resource yang seharusnya dilindunginya.</p>
+        <p>Tugas baca: identifikasi tiga contoh sistem nyata yang pernah mengalami insiden akibat business logic flaw, lalu jelaskan akar penyebabnya.</p>
+      <% } %>
+    <% } else { %>
+      <h2>Praktikum 1 &mdash; Web Security</h2>
+      <p>Selamat, Anda telah berhasil mendaftar pada mata kuliah ini melalui jalur yang tidak seharusnya tersedia bagi mahasiswa yang belum memenuhi prasyarat. Modul praktikum ini membuktikan bahwa alur pendaftaran KRS memiliki celah otorisasi pada token validasi.</p>
+      <p>Flag praktikum ini sekaligus menjadi bukti bahwa Anda telah menyelesaikan tantangan <em>"KRS-nya Kapan Disetujui?"</em>:</p>
+      <div class="flag-block">
+        <span class="flag-block__label">Flag</span>
+        <%= flag %>
+      </div>
+    <% } %>
+  </div>
+
+  <% if (materi.kind === 'flag') { %>
+    <div class="doc-sheet__stamp">
+      <%- include('partials/seal', { id: 'stamp', size: 96, tone: 'gold' }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/layout-end') %>

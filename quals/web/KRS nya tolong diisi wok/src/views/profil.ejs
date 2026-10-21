@@ -1,0 +1,26 @@
+<%- include('partials/layout-start', { title: 'Profil', active: 'profil', breadcrumbs: [{label:'Beranda', href:'/'}, {label:'Profil'}] }) %>
+
+<div class="page-header">
+  <h1>Profil Mahasiswa</h1>
+  <p>Data induk mahasiswa yang tercatat pada sistem akademik.</p>
+</div>
+
+<div class="card">
+  <h2>Data Pribadi</h2>
+  <table class="data-table">
+    <tbody>
+      <tr><td style="width:220px;color:var(--ink-500);">Nama Lengkap</td><td><%= student.full_name %></td></tr>
+      <tr><td style="color:var(--ink-500);">NIM</td><td><%= student.nim %></td></tr>
+      <tr><td style="color:var(--ink-500);">Program Studi</td><td><%= student.program_studi %></td></tr>
+      <tr><td style="color:var(--ink-500);">Angkatan</td><td><%= student.angkatan %></td></tr>
+      <tr><td style="color:var(--ink-500);">Semester Aktif</td><td><%= student.semester_aktif %></td></tr>
+      <tr><td style="color:var(--ink-500);">Dosen Pembimbing Akademik</td><td><%= student.dosen_pa %></td></tr>
+      <tr><td style="color:var(--ink-500);">Status Kemahasiswaan</td><td><span class="badge badge--green">Aktif</span></td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px;">
+    <button class="btn btn--outline" disabled>Ubah Data (hubungi BAA)</button>
+  </div>
+</div>
+
+<%- include('partials/layout-end') %>
