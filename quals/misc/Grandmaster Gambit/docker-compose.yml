@@ -1,0 +1,16 @@
+services:
+  chessvault:
+    build: .
+    image: agrihack/chessvault:latest
+    container_name: chessvault
+    environment:
+      - FLAG=agrihack{696969_3l0_n1_b0s_sp4mm3r_1t4l14n_g4m3ss}
+      - PORT=5000
+    ports:
+      - "35452:5000"  
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3

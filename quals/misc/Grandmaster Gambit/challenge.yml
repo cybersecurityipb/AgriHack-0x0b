@@ -1,0 +1,27 @@
+name: "The Last Move: Grandmaster's Gambit"
+author: "Karyzrus"
+category: "misc"
+description: |
+  Siaran ronde terakhir ChessVault Invitational putus tepat saat posisi Petrov vs Volkov mulai panas. Hasil resminya remis, tetapi arsip pertandingan menyimpan rekonstruksi papan dan layanan verifikasi yang terlalu percaya diri.
+
+  Cari tahu apakah keputusan layanan itu memang sejalan dengan aturan catur.
+
+  http://chall.agrihack.my.id:35452
+value: 500
+type: "standard"
+state: "visible"
+connection_info: "http://chall.agrihack.my.id:35452"
+flags:
+  - "agrihack{696969_3l0_n1_b0s_sp4mm3r_1t4l14n_g4m3ss}"
+files:
+  - dist/public_match.pgn
+hints:
+  - content: "FEN di halaman itu bukan pajangan. Coba cari langkah skak yang tersedia dari posisi tersebut."
+    cost: 0
+  - content: "Hasil pengecekan lokal dan layanan verifikasi bisa saja berbeda. Coba lihat request yang dikirim saat verifikasi."
+    cost: 50
+tags:
+  - chess
+  - web
+  - logic-flaw
+solution: "writeup/WRITEUP.md"

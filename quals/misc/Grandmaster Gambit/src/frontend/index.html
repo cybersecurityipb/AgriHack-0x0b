@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessVault — Arsip Pertandingan</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">♞</span> Chess<span>Vault</span></a>
+    <nav><a class="nav-link active" href="/">Arsip pertandingan</a></nav>
+  </header>
+
+  <main class="archive-shell">
+    <section class="archive-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ChessVault / Match archive</p>
+        <h1>Meja catur,<br><em>tanpa kompromi.</em></h1>
+        <p>Arsip pertandingan grandmaster, rekonstruksi posisi, dan keputusan yang belum benar-benar selesai.</p>
+        <div class="hero-meta"><span><b>01</b> pertandingan dibuka</span><span><b>24/7</b> integrity desk</span></div>
+      </div>
+      <div class="hero-board" aria-hidden="true">
+        <span class="board-corner top">A</span><span class="board-corner bottom">H</span>
+        <span class="board-highlight"></span>
+        <div class="hero-board-panel"><b>LIVE REVIEW</b><span>ROUND 09 · GM-2024-0847</span></div>
+      </div>
+    </section>
+
+    <section class="archive-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Matchroom</p><h2>Menunggu keputusan</h2></div><span class="live-dot">1 perlu keputusan</span></div>
+      <div class="match-list" id="match-list"><p class="muted">Memuat arsip…</p></div>
+    </section>
+  </main>
+
+  <footer>ChessVault Archive <span>·</span> Independent match records</footer>
+  <script>
+    const escapeHtml = value => {
+      const node = document.createElement("span");
+      node.textContent = value ?? "";
+      return node.innerHTML;
+    };
+
+    fetch("/api/matches")
+      .then(response => response.json())
+      .then(data => {
+        const list = document.getElementById("match-list");
+        list.innerHTML = data.matches.map(match => `
+          <a class="match-row" href="/match.html?id=${encodeURIComponent(match.id)}">
+            <span class="roundel"><span>♜</span>${escapeHtml(match.id.slice(-2))}</span>
+            <span class="match-copy">
+              <strong>${escapeHtml(match.white)} <i>vs</i> ${escapeHtml(match.black)}</strong>
+              <small>${escapeHtml(match.event)}</small>
+            </span>
+            <span class="status-pill">${escapeHtml(match.status)}</span>
+            <span class="open-match">Buka meja <b>→</b></span>
+          </a>`).join("");
+      })
+      .catch(() => { document.getElementById("match-list").innerHTML = '<p class="muted">Arsip belum bisa dimuat.</p>'; });
+  </script>
+</body>
+</html>
