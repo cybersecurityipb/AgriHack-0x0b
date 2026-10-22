@@ -20,7 +20,7 @@ flags:
     data: case_sensitive
 files:
   - dist/dist.zip
-connection_info: http://<challenge-host>:32578
+connection_info: http://chall.agrihack.my.id:32578
 hints:
   - content: Cek tab Network saat membuka halaman Cameras. Ada koneksi WebSocket; perhatikan format pesan JSON-nya.
     cost: 0
