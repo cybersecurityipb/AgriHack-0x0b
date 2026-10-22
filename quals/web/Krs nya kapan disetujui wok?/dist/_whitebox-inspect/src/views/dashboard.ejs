@@ -1,0 +1,58 @@
+<%- include('partials/layout-start', { title: 'Dashboard', active: 'dashboard', breadcrumbs: [{label:'Beranda'}] }) %>
+
+<div class="page-header">
+  <h1>Selamat datang, <%= student.full_name.split(' ')[0] %></h1>
+  <p>Semester Aktif: <%= student.semester_aktif %> &middot; <%= student.program_studi %> &middot; Angkatan <%= student.angkatan %></p>
+</div>
+
+<div class="notice notice--info">
+  <span>&#128220;</span>
+  <span>Periode pengisian KRS Semester Ganjil 2026/2027 sedang <strong>dibuka</strong> hingga 20 Agustus 2026. Pastikan mata kuliah yang diambil sesuai dengan rencana studi dan prasyarat yang berlaku.</span>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-card__label">IPK Sementara</div>
+    <div class="stat-card__value"><%= ipk ?? '—' %></div>
+    <div class="stat-card__sub">Berdasarkan KHS tersimpan</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__label">SKS Lulus</div>
+    <div class="stat-card__value"><%= totalSksLulus %></div>
+    <div class="stat-card__sub">Total kredit yang telah ditempuh</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__label">Mata Kuliah di KRS</div>
+    <div class="stat-card__value"><%= enrolledCount %></div>
+    <div class="stat-card__sub"><%= enrolledSks %> SKS semester ini</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__label">Status Pembayaran</div>
+    <div class="stat-card__value" style="font-size:17px;">Lunas</div>
+    <div class="stat-card__sub">UKT Semester Ganjil 2026/2027</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h2>Langkah Pengisian KRS</h2>
+    <table class="data-table">
+      <tbody>
+        <tr><td class="num">1</td><td>Periksa mata kuliah yang tersedia pada menu <strong>Mata Kuliah</strong>.</td></tr>
+        <tr><td class="num">2</td><td>Perhatikan prasyarat dan kuota tiap mata kuliah sebelum mengambil kelas.</td></tr>
+        <tr><td class="num">3</td><td>Klik <strong>Ambil Kelas</strong> pada halaman detail mata kuliah.</td></tr>
+        <tr><td class="num">4</td><td>Cek hasil pengambilan pada menu <strong>KRS</strong>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Tautan Cepat</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a class="btn btn--outline" href="/matakuliah">Lihat Mata Kuliah</a>
+      <a class="btn btn--outline" href="/krs">Lihat KRS Saya</a>
+      <a class="btn btn--outline" href="/khs">Lihat KHS</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/layout-end') %>

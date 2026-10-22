@@ -1,0 +1,42 @@
+<%- include('partials/layout-start', { title: 'KRS', active: 'krs', breadcrumbs: [{label:'Beranda', href:'/'}, {label:'KRS'}] }) %>
+
+<div class="page-header">
+  <h1>Kartu Rencana Studi</h1>
+  <p>Semester Ganjil 2026/2027 &middot; Total <%= totalSks %> SKS</p>
+</div>
+
+<div class="card" style="padding:0;">
+  <% if (enrolled.length === 0) { %>
+    <div class="empty-state">
+      <p>Anda belum mengambil mata kuliah pada semester ini.</p>
+      <div style="margin-top:14px;"><a class="btn btn--primary" href="/matakuliah">Isi KRS Sekarang</a></div>
+    </div>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Mata Kuliah</th>
+          <th class="num">SKS</th>
+          <th class="num">Smt</th>
+          <th>Tanggal Diambil</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% enrolled.forEach(function(c){ %>
+          <tr>
+            <td><%= c.kode %></td>
+            <td><a href="/matakuliah/<%= c.id %>"><%= c.nama %></a></td>
+            <td class="num"><%= c.sks %></td>
+            <td class="num"><%= c.semester %></td>
+            <td><%= c.enrolled_at %></td>
+            <td><span class="badge badge--green">Disetujui</span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('partials/layout-end') %>

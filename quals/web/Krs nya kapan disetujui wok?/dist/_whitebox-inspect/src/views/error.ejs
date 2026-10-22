@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <title>Pemberitahuan — SIAKAD Universitas Jomokerto</title>
+</head>
+<body class="error-page">
+  <div class="error-card">
+    <%- include('partials/seal', { id: 'err', size: 56, tone: 'ink' }) %>
+    <div class="error-card__code">Pemberitahuan Sistem</div>
+    <p><%= message %></p>
+    <a class="btn btn--primary" href="/">Kembali ke Dashboard</a>
+  </div>
+</body>
+</html>

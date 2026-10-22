@@ -1,0 +1,40 @@
+<%- include('partials/layout-start', { title: 'KHS', active: 'khs', breadcrumbs: [{label:'Beranda', href:'/'}, {label:'KHS'}] }) %>
+
+<div class="page-header">
+  <h1>Kartu Hasil Studi</h1>
+  <p>Riwayat akademik per semester.</p>
+</div>
+
+<% var semesters = Object.keys(bySemester).sort(function(a,b){ return a-b; }); %>
+<% if (semesters.length === 0) { %>
+  <div class="card"><div class="empty-state"><p>Belum ada riwayat akademik.</p></div></div>
+<% } %>
+<% semesters.forEach(function(sem){ %>
+  <div class="card">
+    <h2>Semester <%= sem %></h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>Kode</th><th>Mata Kuliah</th><th class="num">SKS</th><th class="num">Nilai</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <% bySemester[sem].forEach(function(r){ %>
+          <tr>
+            <td><%= r.kode %></td>
+            <td><%= r.nama %></td>
+            <td class="num"><%= r.sks %></td>
+            <td class="num"><%= r.nilai %></td>
+            <td>
+              <% if (r.status === 'LULUS') { %>
+                <span class="badge badge--green">Lulus</span>
+              <% } else { %>
+                <span class="badge badge--red">Tidak Lulus</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% }) %>
+
+<%- include('partials/layout-end') %>

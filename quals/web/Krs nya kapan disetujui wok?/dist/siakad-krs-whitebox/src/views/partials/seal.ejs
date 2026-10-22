@@ -1,0 +1,26 @@
+<%
+// locals: id (unique string), size (px), tone ('gold'|'ink'|'ghost')
+const _id = typeof id !== 'undefined' ? id : 'seal';
+const _size = typeof size !== 'undefined' ? size : 44;
+const _tone = typeof tone !== 'undefined' ? tone : 'gold';
+const strokeColor = _tone === 'ghost' ? 'currentColor' : (_tone === 'ink' ? '#16274A' : '#B4924A');
+%>
+<svg class="uj-seal uj-seal--<%= _tone %>" width="<%= _size %>" height="<%= _size %>" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="sealArcTop-<%= _id %>" d="M 15,60 A 45,45 0 0 1 105,60" />
+    <path id="sealArcBottom-<%= _id %>" d="M 20,78 A 40,40 0 0 0 100,78" />
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="none" stroke="<%= strokeColor %>" stroke-width="2" />
+  <circle cx="60" cy="60" r="49" fill="none" stroke="<%= strokeColor %>" stroke-width="1" />
+  <circle cx="60" cy="60" r="30" fill="none" stroke="<%= strokeColor %>" stroke-width="1" />
+  <text font-size="8.6" letter-spacing="2" fill="<%= strokeColor %>" font-family="Georgia, 'Times New Roman', serif">
+    <textPath href="#sealArcTop-<%= _id %>" startOffset="50%" text-anchor="middle">UNIVERSITAS JOMOKERTO</textPath>
+  </text>
+  <text font-size="7.5" letter-spacing="3" fill="<%= strokeColor %>" font-family="Georgia, 'Times New Roman', serif">
+    <textPath href="#sealArcBottom-<%= _id %>" startOffset="50%" text-anchor="middle">SINCE 1978</textPath>
+  </text>
+  <path d="M60 45 L38 55 L60 65 L82 55 Z" fill="none" stroke="<%= strokeColor %>" stroke-width="1.6" stroke-linejoin="round" />
+  <path d="M38 55 V70 M82 55 V70" stroke="<%= strokeColor %>" stroke-width="1.2" />
+  <path d="M60 65 V80" stroke="<%= strokeColor %>" stroke-width="1.2" />
+  <text x="60" y="93" font-size="10" letter-spacing="1" fill="<%= strokeColor %>" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">TEKNIK INFORMATIKA</text>
+</svg>

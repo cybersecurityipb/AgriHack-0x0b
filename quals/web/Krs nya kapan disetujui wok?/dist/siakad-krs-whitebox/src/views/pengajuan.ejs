@@ -1,0 +1,36 @@
+<%- include('partials/layout-start', { title: 'Pengajuan', active: 'pengajuan', breadcrumbs: [{label:'Beranda', href:'/'}, {label:'Pengajuan'}] }) %>
+
+<div class="page-header">
+  <h1>Pengajuan Administrasi</h1>
+  <p>Riwayat pengajuan surat dan permohonan akademik.</p>
+</div>
+
+<div class="notice notice--info">
+  <span>&#128736;</span>
+  <span>Formulir pengajuan baru sedang dalam pemeliharaan sistem. Silakan hubungi BAA fakultas untuk pengajuan mendesak.</span>
+</div>
+
+<div class="card" style="padding:0;">
+  <% if (list.length === 0) { %>
+    <div class="empty-state"><p>Belum ada riwayat pengajuan.</p></div>
+  <% } else { %>
+    <table class="data-table">
+      <thead><tr><th>Jenis Pengajuan</th><th>Tanggal</th><th>Status</th></tr></thead>
+      <tbody>
+        <% list.forEach(function(p){ %>
+          <tr>
+            <td><%= p.jenis %></td>
+            <td><%= p.tanggal %></td>
+            <td>
+              <% if (p.status === 'Selesai') { %><span class="badge badge--green">Selesai</span>
+              <% } else if (p.status === 'Ditolak') { %><span class="badge badge--red">Ditolak</span>
+              <% } else { %><span class="badge badge--gold">Diproses</span><% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('partials/layout-end') %>

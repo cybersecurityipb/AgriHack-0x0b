@@ -1,0 +1,22 @@
+services:
+  krs-siakad:
+    build:
+      context: .
+    environment:
+      FLAG: "${FLAG:?Set FLAG in the environment or ignored .env file}"
+      PORT: "${APP_PORT:-3000}"
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:${CHALLENGE_PORT:-32498}:${APP_PORT:-3000}"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+      - /app/data:size=8m,mode=0700,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0

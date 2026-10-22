@@ -1,0 +1,50 @@
+<%- include('partials/layout-start', { title: course.nama, active: 'matakuliah', breadcrumbs: [{label:'Beranda', href:'/'}, {label:'Mata Kuliah', href:'/matakuliah'}, {label: course.nama}] }) %>
+
+<div class="card">
+  <div class="course-head">
+    <div>
+      <div class="course-head__kode"><%= course.kode %></div>
+      <div class="course-head__nama"><%= course.nama %></div>
+      <div class="course-meta">
+        <div class="course-meta__item"><span>SKS</span><%= course.sks %></div>
+        <div class="course-meta__item"><span>Semester</span><%= course.semester %></div>
+        <div class="course-meta__item"><span>Prasyarat</span><%= prasyaratNama || 'Tidak ada' %></div>
+        <div class="course-meta__item"><span>Kuota</span><%= course.kuota_terisi %>/<%= course.kuota_total %></div>
+      </div>
+    </div>
+    <div class="enroll-panel">
+      <% if (enrolled) { %>
+        <button class="btn btn--primary" disabled>Sudah Terdaftar</button>
+      <% } else { %>
+        <button class="btn btn--primary" id="btnAmbilKelas" data-class-id="<%= course.id %>">Ambil Kelas</button>
+      <% } %>
+      <div class="enroll-status" id="enrollStatus"></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Deskripsi Mata Kuliah</h2>
+  <p style="margin:0;color:var(--ink-700);"><%= course.deskripsi %></p>
+</div>
+
+<% if (course.has_materi) { %>
+  <div class="card">
+    <h2>Pengumuman &amp; Materi Kelas</h2>
+    <% if (enrolled) { %>
+      <ul class="announcement-list">
+        <li><a href="/matakuliah/<%= course.id %>/materi/pertemuan-1"><span>Pertemuan 1 &mdash; Pengantar Keamanan Aplikasi Web</span><span class="tag">Materi</span></a></li>
+        <li><a href="/matakuliah/<%= course.id %>/materi/pertemuan-2"><span>Pertemuan 2 &mdash; OWASP Top 10 &amp; Business Logic Flaw</span><span class="tag">Materi</span></a></li>
+        <li><a href="/matakuliah/<%= course.id %>/materi/praktikum-1"><span>Praktikum 1 &mdash; Web Security</span><span class="tag">Modul Praktikum</span></a></li>
+      </ul>
+    <% } else { %>
+      <div class="empty-state">
+        <p>Pengumuman dan materi kelas hanya dapat dilihat oleh mahasiswa yang sudah terdaftar (KRS) pada mata kuliah ini.</p>
+      </div>
+    <% } %>
+  </div>
+<% } %>
+
+<script src="/js/enroll.js" data-class-id="<%= course.id %>" data-enrolled="<%= enrolled ? '1' : '0' %>"></script>
+
+<%- include('partials/layout-end') %>
