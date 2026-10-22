@@ -23,9 +23,7 @@ tags:
   - web
   - business-logic
 hints:
-  - "Lihat request apa saja yang terjadi saat membuka detail mata kuliah dan menekan \"Ambil Kelas\"."
   - "Ada endpoint yang memvalidasi kelayakan sebelum enroll. Apa sebenarnya yang diikat oleh hasil validasi itu?"
-  - "Kamu eligible untuk satu mata kuliah. Bukti eligible itu dipakai untuk mata kuliah lain loh."
 version: "0.1"
 
 connection_info: http://chall.agrihack.my.id:32498
