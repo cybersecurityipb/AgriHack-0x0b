@@ -18,6 +18,8 @@ flags:
   - type: static
     content: agrihack{1n1_pul4_w01_l4h_m4l4h_r3us3_f1n4l_h3kt0d_j1r_wkwkwk_t4p1_g4p4p4_l4h_s0rry_y4_4uth0r_ny4_g1_f0kus_U4S_b14r_IP_ny4_n41k_m3l4ng1t}
     data: case_sensitive
+files:
+  - dist/dist.zip
 connection_info: http://<challenge-host>:32578
 hints:
   - content: Cek tab Network saat membuka halaman Cameras. Ada koneksi WebSocket; perhatikan format pesan JSON-nya.
