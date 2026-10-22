@@ -22,13 +22,7 @@ files:
   - dist/dist.zip
 connection_info: http://chall.agrihack.my.id:32578
 hints:
-  - content: Cek tab Network saat membuka halaman Cameras. Ada koneksi WebSocket; perhatikan format pesan JSON-nya.
-    cost: 0
   - content: Endpoint `/api/cameras` hanya menampilkan ID 1 sampai 6. Coba kirim ID lain lewat WebSocket, bukan hanya yang tersedia di UI.
-    cost: 0
-  - content: Command pada maintenance console dieksekusi lewat shell tanpa filter. Coba sisipkan `;` atau `&&`.
-    cost: 0
-  - content: Cari file dengan permission ketat, lalu binary SUID yang dapat membacanya.
     cost: 0
 tags:
   - web
