@@ -1,7 +1,7 @@
 # dorothy
 
 ## category
-misc
+osint, medium
 
 ## author
 nvrzqy
