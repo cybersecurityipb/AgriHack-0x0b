@@ -1,0 +1,32 @@
+# CTFd / ctfcli challenge definition.
+name: "lfi"
+author: "ardhani"
+category: Web Exploitation
+description: |
+  **Author**: `ardhani`
+
+  read /flag
+
+  Parameter `page` terlihat langsung dimasukkan ke `include`. Coba baca file di luar direktori web.
+
+  Flag format: `agrihack{...}`
+attribution: "ardhani"
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+logic: any
+connection_info: http://chall.agrihack.my.id:32003
+flags:
+  - agrihack{easy_local_file_inclusion}
+files:
+  - src/pageview.php
+tags:
+  - web
+  - beginner
+  - lfi
+  - file-inclusion
+state: visible
+version: "0.1"

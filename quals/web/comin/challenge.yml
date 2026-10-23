@@ -1,0 +1,31 @@
+# CTFd / ctfcli challenge definition.
+name: "comin"
+author: "ardhani"
+category: Web Exploitation
+description: |
+  **Author**: `ardhani`
+
+  is it safe to ping your ip?
+
+  Input `ip` masuk ke `shell_exec` tanpa sanitasi. Coba sisipkan perintah setelah `;`.
+
+  Flag format: `agrihack{...}`
+attribution: "ardhani"
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+logic: any
+connection_info: http://chall.agrihack.my.id:32004
+flags:
+  - agrihack{c0mm4nd_1nj3ct10n_1s_34sy_d3kkk}
+files:
+  - src/index.php
+tags:
+  - web
+  - beginner
+  - command-injection
+state: visible
+version: "0.1"

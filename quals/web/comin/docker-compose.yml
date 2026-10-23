@@ -1,0 +1,11 @@
+services:
+  comin:
+    build: .
+    container_name: comin
+    restart: unless-stopped
+    ports:
+      - "32004:80"
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64

@@ -1,0 +1,11 @@
+services:
+  lfi:
+    build: .
+    container_name: lfi
+    restart: unless-stopped
+    ports:
+      - "32003:80"
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64

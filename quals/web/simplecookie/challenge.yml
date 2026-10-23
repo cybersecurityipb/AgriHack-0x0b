@@ -1,0 +1,31 @@
+# CTFd / ctfcli challenge definition.
+name: "simplecookie"
+author: "ardhani"
+category: Web Exploitation
+description: |
+  **Author**: `ardhani`
+
+  try being an admin
+
+  Coba periksa cookie yang dikirim browser ke server. Apakah server benar-benar memverifikasi siapa kamu?
+
+  Flag format: `agrihack{...}`
+attribution: "ardhani"
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+logic: any
+connection_info: http://chall.agrihack.my.id:32002
+flags:
+  - agrihack{h3k3r_kuk1_b4n93t_l0h}
+files:
+  - src/index.php
+tags:
+  - web
+  - beginner
+  - cookie
+state: visible
+version: "0.1"

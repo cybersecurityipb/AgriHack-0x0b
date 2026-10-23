@@ -1,0 +1,11 @@
+services:
+  simplecookie:
+    build: .
+    container_name: simplecookie
+    restart: unless-stopped
+    ports:
+      - "32002:80"
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64
