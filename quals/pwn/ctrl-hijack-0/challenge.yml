@@ -1,0 +1,29 @@
+name: ctrl-hijack-0
+author: nia
+category: Pwn
+
+description: |
+  There's a win function there all along, maybe I just need to call it first. But can I?
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31877
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{if_you_can_Overwr1te_someth1ng_with_some_value_then_you_can_Overwr1te_sOmething_with_a_val1d_function_address_too}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
+
