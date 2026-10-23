@@ -1,0 +1,28 @@
+name: baby-bof
+author: nia
+category: Pwn
+
+description: |
+  A simple service, what could go wrong?
+
+type: dynamic
+extra:
+  - initial: 500
+    decay: 20
+    minimum: 50
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31247
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{gg_f0r_my_first_buff3r_0verfl0w}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
