@@ -21,4 +21,4 @@ then flag would be: agrihack{I_drink_coffee_on_Wednesday}
 
 ## flag
 ```
-HackToday206{I_want_to_go_back_to_Kansas}
+agrihack{I_want_to_go_back_to_Kansas}
