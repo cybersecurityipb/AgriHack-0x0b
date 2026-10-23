@@ -67,7 +67,7 @@ def solve_remote(host, port):
 def main():
     parser = argparse.ArgumentParser(description="Solver admin soal kamu siapa?")
     parser.add_argument("host", nargs="?", help="Alamat server challenge")
-    parser.add_argument("port", nargs="?", type=int, default=31337, help="Port TCP (default: 31337)")
+    parser.add_argument("port", nargs="?", type=int, default=37337, help="Port TCP (default: 37337)")
     parser.add_argument("--nonce", help="Hitung satu respons tanpa menghubungi server")
     args = parser.parse_args()
     if args.nonce is not None:

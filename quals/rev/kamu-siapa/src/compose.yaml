@@ -5,7 +5,7 @@ services:
     build: .
     init: true
     ports:
-      - "31337:31337"
+      - "37337:37337"
     volumes:
       - "./flag.txt:/app/flag.txt:ro"
     read_only: true

@@ -1,0 +1,23 @@
+name: ulaaaaaaar
+author: vlengntng
+category: Reverse Engginering
+description: |
+  mff kalau ngawur probset di pecut 5 soal sekaligus(2)
+  main ular2an dlu lah yaa semru
+attribution: vlengntng
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  function: logarithmic
+flags:
+  - type: static
+    content: 'agrihack{0h_g!7u_c4r4_b4n9_durrr_mu73r_mu73r!n_u14r}'
+    data: case_sensitive
+files:
+  - player/ulaaaaaaar
+hints: []
+state: visible
+version: '0.1'

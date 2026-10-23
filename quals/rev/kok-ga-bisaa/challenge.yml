@@ -1,0 +1,22 @@
+name: Kok Ga Bisaaa
+author: vlengntng
+category: Reverse Engginering
+description: |
+  mff kalau ngawur probset di pecut 5 soal sekaligus(3)
+attribution: vlengntng
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  function: logarithmic
+flags:
+  - type: static
+    content: 'agrihack{dyn4m!c_$3ru_ju94_l4h_y444_474u_m45!_$47!5_wkwkw}'
+    data: case_sensitive
+files:
+  - player/gabisa
+hints: []
+state: visible
+version: '0.1'
