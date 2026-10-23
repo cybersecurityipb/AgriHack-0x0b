@@ -1,0 +1,12 @@
+
+services:
+  ctrl-hijack-2:
+    container_name: ctrl-hijack-2
+    image: agrihack-ctrl-hijack-2:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "31606:31606"
+    restart: unless-stopped

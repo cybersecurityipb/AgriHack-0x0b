@@ -1,0 +1,28 @@
+name: ctrl-hijack-2
+author: nia
+category: Pwn
+
+description: |
+  Nothing new, except now I made it a bit more \"secure\".
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31606
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{be_careful_with_registers_when_you_jump_t0_a_midd1e_of_a_function_anyways_gr3at_job!}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
