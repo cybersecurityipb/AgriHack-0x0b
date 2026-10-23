@@ -7,7 +7,7 @@ RUN useradd -ms /bin/sh ctf
 WORKDIR /home/ctf
 
 COPY dist/chall /home/ctf/chall
-COPY flag.txt /home/ctf/flag.txt
+COPY src/flag.txt /home/ctf/flag.txt
 
 RUN chown -R root:ctf /home/ctf
 RUN chmod 755 /home/ctf/chall
