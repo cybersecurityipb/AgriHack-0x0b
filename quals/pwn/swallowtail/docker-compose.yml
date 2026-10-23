@@ -6,5 +6,5 @@ services:
       dockerfile: src/Dockerfile
     init: true
     ports:
-      - "31767:13337"
+      - "31767:31767"
     restart: unless-stopped
