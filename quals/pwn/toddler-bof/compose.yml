@@ -1,0 +1,13 @@
+
+services:
+  baby-bof:
+    container_name: toddler-bof
+    image: agrihack-toddler-bof:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "31946:31946"
+    restart: unless-stopped
+

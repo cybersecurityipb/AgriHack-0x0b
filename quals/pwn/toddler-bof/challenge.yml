@@ -1,0 +1,28 @@
+name: toddler-bof
+author: nia
+category: Pwn
+
+description: |
+  Now I know about bof, but how bad can it be?
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31946
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{buffer_overfl0w_can_cause_memory_c0rruption_and_n3arby_var1able_0verwrites}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
