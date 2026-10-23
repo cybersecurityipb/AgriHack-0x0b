@@ -1,0 +1,26 @@
+name: Where's Cinnamoroll?
+author: nuby
+category: Miscellaneous
+
+description: |
+  The Friendship Island residents were gathering at Hello Kitty's Cafe. But, where's Cinnamoroll? Was he delivering mail, or...
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+files:
+  - sanrio-cafe.jpg
+
+flags:
+  - type: static
+    content: agrihack{c1nn4m0r0ll_1s_pr0ud_0f_y0u}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"

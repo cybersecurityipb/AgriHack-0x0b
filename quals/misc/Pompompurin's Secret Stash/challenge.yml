@@ -1,0 +1,30 @@
+name: Pompompurin's Secret Stash
+author: nuby
+category: Miscellaneous
+
+description: |
+  This is Pompompurin. He's soft, fluffy, just like a banana-flavored pancake. But actually, he carries things a lot than it seems.
+  
+  Password format 
+  Example: Strawberry Shortcake 
+  Password: strawberryshortcake
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+files:
+  - pompomprin.jpg
+
+flags:
+  - type: static
+    content: agrihack{h3_4sk3d_d0_y0u_w4nt_s0m3}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
