@@ -1,6 +1,6 @@
 
 services:
-  baby-bof:
+  toddler-bof:
     container_name: toddler-bof
     image: agrihack-toddler-bof:local
     build:
