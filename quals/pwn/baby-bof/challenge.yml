@@ -9,7 +9,7 @@ type: dynamic
 extra:
   - initial: 500
     decay: 20
-    minimum: 50
+    minimum: 100
     function: logarithmic
 
 connection_info: nc chall.agrihack.my.id 31247
