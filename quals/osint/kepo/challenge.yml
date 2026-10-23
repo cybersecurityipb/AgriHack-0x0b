@@ -1,0 +1,54 @@
+# ===================================
+# AgriHack CTF Challenge Definition
+# ===================================
+
+name: "kepo"
+author: "nvrzqy"
+category: "OSINT"
+
+description: |
+  curiosity is key
+
+# Scoring
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+# Docker/service
+image: "."
+protocol: tcp
+host: null
+
+# Informasi koneksi peserta
+connection_info: "nc chall.agrihack.my.id 3600"
+
+# Flag
+flags:
+  - type: static
+    content: agrihack{34si3st_c4l1_0n1y_n3ed_nc}
+    data: case_sensitive
+
+# Batas percobaan: 0 berarti tidak dibatasi
+attempts: 0
+
+# Cara menentukan flag benar
+logic: any
+
+# Metadata
+topics:
+  - netcat
+  - password authentication
+
+tags:
+  - beginner
+  - osint
+
+# Status
+state: hidden
+
+# Versi spesifikasi ctfcli
+version: "0.1"
+
