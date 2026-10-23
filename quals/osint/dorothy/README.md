@@ -20,5 +20,4 @@ hidden message: I drink coffee on Wednesday
 then flag would be: agrihack{I_drink_coffee_on_Wednesday}
 
 ## flag
-```
-agrihack{I_want_to_go_back_to_Kansas}
+### `agrihack{I_want_to_go_back_to_Kansas}`
