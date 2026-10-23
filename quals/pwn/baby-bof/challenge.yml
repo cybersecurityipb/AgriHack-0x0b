@@ -7,7 +7,7 @@ description: |
 
 type: dynamic
 extra:
-  - initial: 500
+    initial: 500
     decay: 20
     minimum: 100
     function: logarithmic
