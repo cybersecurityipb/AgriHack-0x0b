@@ -10,7 +10,7 @@ Pwn
 A simple service, what could go wrong?
 
 ## Hints
--
+\-
 
 ## Flag
 ```
