@@ -1,0 +1,29 @@
+name: Way Back Then
+author: nia
+category: OSINT
+
+description: |
+  Don’t you love old-school websites? I was poking around on wiby and found an interesting one, take a look [here](https://web.archive.org/web/20020604031138id_/satooya.neko.jp/). It's pretty sad the owner stopped posting since 2002, though.
+
+  Apparently one of the kittens had been adopted. Can you find out her name and the exact date when she was adopted?
+
+  Flag format is `agrihack{NAME_YYYY-MM-DD}`
+
+  Write the name in romaji, uppercase.
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+flags:
+  - type: static
+    content: agrihack{SAKURA_2002-07-20}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
