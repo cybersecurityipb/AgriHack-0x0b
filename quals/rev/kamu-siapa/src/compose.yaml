@@ -1,0 +1,12 @@
+name: kamu-siapa
+services:
+  kamu-siapa:
+    image: agrihack-kamu-siapa:local
+    build: .
+    init: true
+    ports:
+      - "31337:31337"
+    volumes:
+      - "./flag.txt:/app/flag.txt:ro"
+    read_only: true
+    restart: unless-stopped
