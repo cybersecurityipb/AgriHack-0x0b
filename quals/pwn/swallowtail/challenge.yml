@@ -1,0 +1,28 @@
+name: Swallowtail
+author: maccalen
+category: Pwn
+
+description: |
+  Swallowtail is an ancient relic that stores magic in a limited capacity. Channel a spell into it, then cast the stored magic. The relic seems reliable until you try to store more than it can hold.
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31767
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{b00m_d1d_1t_3xpl0d3}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"

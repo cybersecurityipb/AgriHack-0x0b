@@ -1,0 +1,10 @@
+services:
+  swallowtail:
+    image: agrihack-swallowtail:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "31767:13337"
+    restart: unless-stopped
