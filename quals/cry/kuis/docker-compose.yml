@@ -1,0 +1,20 @@
+services:
+  crypto-quiz:
+    build: .
+    container_name: agrihack-crypto-quiz
+    restart: unless-stopped
+    ports:
+      # Rentang CRYPTO: 33000-33999. CEK DULU port kosong sebelum up.
+      - "${CRYPTO_QUIZ_PORT:-33001}:5000"
+    environment:
+      FLAG: "agrihack{1n1_h4ny4l4h_p3rmul44an_g3t_r34dy!!!}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 128m
+    cpus: 0.5
