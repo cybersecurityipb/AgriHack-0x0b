@@ -1,0 +1,29 @@
+name: radig
+author: juliussy
+category: Crypto
+
+description: |
+  Ini intinya radig aja. Yang map map itu 
+  Format:  `agrihack{}`
+  Author: juliussy
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+files:
+  - player/main.py
+  - player/output.txt
+
+flags:
+  - type: dynamic
+    content: agrihack{ayo_diinget_inget_lagi_radignya_uasnya_susah_btw}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
