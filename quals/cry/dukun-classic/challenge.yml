@@ -1,0 +1,27 @@
+name: dukun-classic
+author: ji4xuu
+category: Crypto
+
+description: |
+  Pak Dengklek adalah generasi Boomer's Boomer's Boomer's Boomer yang usianya sepantaran dengan Fir'aun yang dimakamkan di Piramida. Beliau sayangnya tidak bisa mati, karena tidak pernah hidup. Ada satu rahasia yang beliau simpan, dan beliau rahasiakan menggunakan akumulasi pengetahuannya sejak zaman purba. Tapi beliau pelupa, jadi beliau menyimpannya dengan format : cipher_name-hint-ciphertext. Karena beliau Raja Boomers, beliau sangat percaya diri rahasianya tidak akan terbongkar. Tapi, sayangnya sudah ada mahasiswa Ilmu Komputer dan hacker yang bisa menyerang, kecuali udah pada AI Slop awokaowkokaowkaokwoa. Ya itu aja, apa rahasia pak Dengklek?
+  **Format flag:** `agrihack{hasil_deskripsi_akhir_rahasia_pak_dengklek_pakai_underscore_kayak_gini}`
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+files:
+  - output.txt
+
+flags:
+  - type: static
+    content: agrihack{classical_ciphers_are_not_secure}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
