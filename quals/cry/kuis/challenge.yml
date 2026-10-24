@@ -1,17 +1,31 @@
-name: "kuis"
-author: "elgory"
+name: kuis
+author: elgory
 category: Crypto
+
 description: |
   kuis kecil-kecilan dulu yaa
 
   mungkin CyberChef dan dCode dapat membantu
-value: 100
-type: standard
+
 connection_info: nc chall.agrihack.my.id 33002
+
+type: dynamic
+extra:
+    initial: 200
+    decay: 20
+    minimum: 50
+    function: logarithmic
+
 flags:
-  - agrihack{1n1_h4ny4l4h_p3rmul44an_g3t_r34dy!!!}
+  - type: static
+    content: 'agrihack{1n1_h4ny4l4h_p3rmul44an_g3t_r34dy!!!}'
+    data: case_sensitive
+
 tags:
   - crypto
   - beginner
+
+attempts: 0
+logic: any
 state: hidden
 version: "0.1"
