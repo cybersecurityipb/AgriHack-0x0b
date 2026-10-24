@@ -1,0 +1,22 @@
+name: "multi-en-decode"
+author: "ji4xuu"
+category: "Crypto"
+description: |
+  Pak Dengklek senang berternak Bebek, pak Dengklek mengajarkan kepada bebek-bebeknya apa itu Encode, Decode, Encrypt, Decrypt, sampai semua bebeknya pandai. Sebelum dinyatakan lulus, para bebek diuji dengan 1 soal yang sangat mudah. Bebek pertama bernama "ji4xuu" berhasil solve dalam sekejap mata. Karena baik, dia kasih hint ke bebek lainnya : "Wek Wek Wek", yang dalam bahasa manusia artinya hanya encoding loh. Bisa kah kamu lulus ujian Bebek?
+
+  **Format flag:** `agrihack{hasil_decode}`
+
+value: 100
+type: standard
+
+flags:
+  - type: static
+    content: "agrihack{w3lc0m3_t0_crypt0gr4phy}"
+    data: case_sensitive
+
+files:
+  - output.txt
+
+solution: writeup.md
+state: hidden
+version: "0.1"
