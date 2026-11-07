@@ -1,0 +1,28 @@
+name: int
+author: nia
+category: Pwn
+
+description: |
+  Have you heard about [data types](https://en.wikipedia.org/wiki/C_data_types)?
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31555
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{integers_can_overfl0w_too}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"

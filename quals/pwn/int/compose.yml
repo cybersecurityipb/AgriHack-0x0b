@@ -1,0 +1,13 @@
+
+services:
+  int:
+    container_name: int
+    image: agrihack-int:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "31555:31555"
+    restart: unless-stopped
+
