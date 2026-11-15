@@ -1,0 +1,28 @@
+name: fmtstr
+author: nia
+category: Pwn
+
+description: |
+  This article might (indirectly) help you: https://wiki.osdev.org/Endianness
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 20
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31111
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{easy_format_string__Sorry_i_ran_out_of_flag_ideas_sue_me}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"

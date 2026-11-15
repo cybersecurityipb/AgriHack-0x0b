@@ -1,0 +1,13 @@
+
+services:
+  fmtstr:
+    container_name: fmtstr
+    image: agrihack-fmtstr:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "31111:31111"
+    restart: unless-stopped
+
