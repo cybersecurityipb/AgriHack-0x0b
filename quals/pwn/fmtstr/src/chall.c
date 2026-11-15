@@ -17,7 +17,7 @@ int main(void) {
 
     FILE *fp = fopen("flag.txt", "r");
     if (!fp) {
-        perror("fopen");
+		printf("Please create your own flag.txt in this directory first\n");
         return 1;
     }
 
