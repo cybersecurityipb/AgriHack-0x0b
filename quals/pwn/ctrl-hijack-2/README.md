@@ -7,7 +7,7 @@ nia
 Pwn
 
 ## Description
-There's no `win` function now, but the stack is executable. Maybe I can print the flag myself.
+There's no `win` function now, but the stack is executable. Maybe I can make use of that to get the flag. Or?
 
 ## Hints
 \-
