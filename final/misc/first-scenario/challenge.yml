@@ -14,7 +14,7 @@ type: dynamic
 
 extra:
   initial: 500
-  decay: 100
+  decay: 10
   minimum: 100
 
 image: "."
