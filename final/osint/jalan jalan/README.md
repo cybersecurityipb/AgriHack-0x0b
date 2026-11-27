@@ -9,7 +9,7 @@ Durr x nvrzqy
 bang Durr jalan jalan. kemana yaa?
 
 
-format flag= 3 kata dari what3words
+format flag= 3 kata dari [what3words](https://what3words.com/)
 
 contoh dari what3words: durr.the.goat
 
