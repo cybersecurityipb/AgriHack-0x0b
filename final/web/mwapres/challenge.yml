@@ -14,14 +14,14 @@ extra:
   minimum: 100
   function: logarithmic
 
-connection_info: NEEDS_CONFIRMATION
+connection_info: http://chall.agrihack.my.id:32005
 
 files:
   - dist/mwapres-source.zip
 
 flags:
   - type: static
-    content: agrihack{mundur_w4pr35_m4ju_mw4pr35_1527a63899fd93ff}
+    content: agrihack{s3tel4h_k3m4rin_mundur_w4pr35_s3k44ran9_m4ju_mw4pr35_1527a63899fd93ff}
     data: case_sensitive
 
 attempts: 0

@@ -7,7 +7,7 @@ services:
       dockerfile: src/Dockerfile
     init: true
     ports:
-      - "8000:8000"
+      - "32005:8000"
     environment:
       FLAG: ${FLAG:?Set FLAG before starting the challenge}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
