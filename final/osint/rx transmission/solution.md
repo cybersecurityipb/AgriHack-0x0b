@@ -12,8 +12,15 @@ Listen to `publish/attachments/first-listen.wav` and use the accompanying note. 
 The spoken refrain and the long opening section are intentionally omitted. Participants should notice the numeric/chime framing and paired groups, not look for steganography or try to decrypt the random payload.
 
 ## 2. Find the station — research E03
+From the challenge description and [NumbersOddities](https://www.numbersoddities.nl), we can narrow it down only to the transmissions with the first initial 'E' since it's stated that the number station is English.
+<img width="1240" height="898" alt="image" src="https://github.com/user-attachments/assets/21410bd7-3df3-4c4d-9503-38a39c2c09f1" />
 
-Using the public [Priyom E03 profile](https://priyom.org/number-stations/english/e03), participants find a strong format match. The important connection is that E03 is an English-language station, and the ENIGMA-style English category uses the `E` prefix. The profile also documents a distinctive number/chime format and a weekday/time message-rotation pattern.
+Then, using the public [Priyom E03 profile](https://priyom.org/number-stations/english/e03), participants find a strong format match. The important connection is that E03 is an English-language station, and the ENIGMA-style English category uses the `E` prefix. The profile also documents a distinctive number/chime format and a weekday/time message-rotation pattern.
+<img width="1211" height="215" alt="image" src="https://github.com/user-attachments/assets/1fdad6b0-d9c2-4270-ae26-672f81105c54" />
+
+Note that the description also says that the schedule for RX Transmission is the same pattern as E03
+<img width="1436" height="625" alt="image" src="https://github.com/user-attachments/assets/ccc9a7c1-1edf-45af-a4e3-2834df5adbb1" />
+This is used later to recover the missing message ID
 
 ## 3. Recover the missing message ID
 
@@ -21,7 +28,7 @@ Using the public [Priyom E03 profile](https://priyom.org/number-stations/english
 
 The date is day 11 of the month, so use the first 14-day rotation (A–I) in the E03 profile. 11 May 2003 is Sunday; the Sunday 20:00 slot is **E**. The challenge's synthetic mapping assigns E to message ID **681**.
 
-Organizer mapping for the first rotation:
+Mapping for the first rotation:
 
 | Slot | Synthetic ID | Slot | Synthetic ID | Slot | Synthetic ID |
 |---|---:|---|---:|---|---:|
