@@ -24,3 +24,5 @@ flags:
   - type: static
     content: "agrihack{crypt0_k0k_0s1nt_s1h_semoga_nilai_ipbm_kita_semua_ijo}"
     data: case_sensitive
+
+logic: any
