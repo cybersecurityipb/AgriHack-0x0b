@@ -8,7 +8,7 @@ nvrzqy
 ## desc
 You have been assigned a shortwave monitoring case labelled RX. The file contains an English-language transmission, a receiver log, and a case card with one damaged field. The broadcast's number-group format and schedule closely match a documented English-language numbers station. Use the archived format and schedule pattern to reconstruct the missing message ID.
 
-Your objective is to identify the last site that received the signal, not the transmitter. The receiver site is believed to be in the same county referenced by the nickname of a well-known English-language numbers station. Use the static image and GeoSINT map to identify the location.
+Your objective is to identify the last site that received the signal, not the transmitter. The receiver site is believed to be in the same county referenced by the nickname of the same well-known English-language numbers station. Use the static image and GeoSINT map to identify the location.
 
 Some sources you may need:
 - Google Maps
