@@ -10,7 +10,12 @@ description: |
 attribution: "AgriHack 0x0B Problem Setter"
 
 value: 500
-type: standard
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 100
+  minimum: 100
 
 image: "."
 protocol: tcp
