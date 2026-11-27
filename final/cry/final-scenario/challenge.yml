@@ -1,0 +1,45 @@
+name: "The Unseen Future"
+author: "Kae"
+category: "Crypto"
+
+description: |
+  Every vision I receive feels meaningless on its own.
+  Yet every single one belongs to the same worldline.
+
+  If you can make sense of what I have seen, perhaps you can reach a future that even I could not foresee.
+
+  Show me the future beyond my vision.
+
+  — Anna Croft
+
+attribution: "AgriHack 0x0B Problem Setter"
+
+value: 500
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 10
+  minimum: 100
+
+image: "."
+protocol: tcp
+host: null
+
+connection_info: "nc chall.agrihack.my.id 33624"
+
+files:
+  - Player/chall.py
+
+flags:
+  - "agrihack{you_have_reached_an_impossible_future}"
+
+attempts: 0
+logic: any
+topics: []
+tags: []
+hints: []
+
+state: hidden
+version: "0.1"
+
