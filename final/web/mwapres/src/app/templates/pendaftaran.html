@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Pendaftaran Mapres{% endblock %}
+
+{% block content %}
+  <section class="announcement compact">
+    <p class="eyebrow">Seleksi Mapres</p>
+    <h1>Pendaftaran Mapres</h1>
+    <p>Nama dan NIM ditentukan dari identitas akun yang sedang digunakan.</p>
+  </section>
+
+  <section class="two-columns">
+    <section class="card">
+      <h2>Unggah transkrip</h2>
+      <p class="muted">Hanya XLSX, maksimum 200 KB.</p>
+      <form action="/pendaftaran" method="post" enctype="multipart/form-data" class="form-stack">
+        <label>
+          Transkrip XLSX
+          <input name="transcript" type="file" accept=".xlsx" required>
+        </label>
+        <button type="submit">Kirim pendaftaran</button>
+      </form>
+
+      <dl class="fingerprints">
+        <div>
+          <dt>Fingerprint target</dt>
+          <dd>{{ target_fingerprint }}</dd>
+        </div>
+        {% if submission %}
+          <div>
+            <dt>Fingerprint berkas unggahan</dt>
+            <dd>{{ submission.fingerprint }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+    </section>
+
+    <section class="card preview">
+      <h2>Identitas akun</h2>
+      <dl>
+        <div>
+          <dt>Nama</dt>
+          <dd>{{ document.nama }}</dd>
+        </div>
+        <div>
+          <dt>NIM</dt>
+          <dd>{{ document.nim }}</dd>
+        </div>
+        <div>
+          <dt>Periode</dt>
+          <dd>{{ document.semester }}</dd>
+        </div>
+      </dl>
+    </section>
+  </section>
+
+  {% if submission %}
+    <section class="card result {% if submission.accepted %}accepted{% else %}rejected{% endif %}">
+      <p class="eyebrow">Hasil pemeriksaan{% if filename %} · {{ filename }}{% endif %}</p>
+      <h2>{{ submission.reason }}</h2>
+      <dl class="read-values">
+        <div>
+          <dt>Nama terbaca</dt>
+          <dd>{{ submission.nama or '—' }}</dd>
+        </div>
+        <div>
+          <dt>NIM terbaca</dt>
+          <dd>{{ submission.nim or '—' }}</dd>
+        </div>
+        <div>
+          <dt>Semester terbaca</dt>
+          <dd>{{ submission.semester or '—' }}</dd>
+        </div>
+        <div>
+          <dt>IPK terbaca</dt>
+          <dd>
+            {% if submission.ipk is not none %}
+              {{ '%.2f'|format(submission.ipk)|replace('.', ',') }}
+            {% else %}
+              —
+            {% endif %}
+          </dd>
+        </div>
+      </dl>
+    </section>
+  {% endif %}
+
+  {% if latest %}
+    <section class="card latest">
+      <p class="eyebrow">Hasil sah terakhir</p>
+      <h2>IPK tercatat: {{ '%.2f'|format(latest.ipk)|replace('.', ',') }}</h2>
+      <p>{{ latest.reason }}</p>
+    </section>
+  {% endif %}
+
+  <section class="card leaderboard-card">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">Hasil seleksi</p>
+        <h2>Klasemen</h2>
+      </div>
+      {% if rank %}<span class="badge">Peringkat {{ rank }}</span>{% endif %}
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>Nama</th>
+            <th class="numeric">IPK</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in leaderboard %}
+            <tr class="{% if item.own %}own-row{% endif %}">
+              <td>{{ item.rank }}</td>
+              <td>{{ item.nama }}</td>
+              <td class="numeric">{{ '%.2f'|format(item.ipk)|replace('.', ',') }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {% if flag %}
+    <section class="card flag-card">
+      <p class="eyebrow">Status akhir</p>
+      <h2>Ditetapkan sebagai Mahasiswa Berprestasi.</h2>
+      <code>{{ flag }}</code>
+    </section>
+  {% endif %}
+{% endblock %}

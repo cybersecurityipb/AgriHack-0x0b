@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Seleksi Mahasiswa Berprestasi{% endblock %}
+
+{% block content %}
+  <section class="announcement">
+    <p class="eyebrow">Pengumuman Akademik</p>
+    <h1>Seleksi Mahasiswa Berprestasi</h1>
+    <p>
+      Pendaftaran dibuka pada pekan terakhir semester berjalan. Peringkat ditentukan dari IPK
+      kumulatif terverifikasi dan status mahasiswa aktif saat pendaftaran.
+    </p>
+  </section>
+
+  <section class="card leaderboard-card">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">Pemeringkatan sementara</p>
+        <h2>Klasemen Seleksi</h2>
+      </div>
+      <span class="badge">Semester 6</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>Nama</th>
+            <th class="numeric">IPK Terverifikasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in leaderboard %}
+            <tr class="{% if item.own %}own-row{% endif %}">
+              <td>{{ item.rank }}</td>
+              <td>{{ item.nama }}</td>
+              <td class="numeric">{{ '%.2f'|format(item.ipk)|replace('.', ',') }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rules">
+    <h2>Ketentuan dokumen</h2>
+    <p>
+      Transkrip yang diunggah harus sesuai dengan identitas akun, memuat Semester 6, dan dapat
+      diverifikasi oleh arsip akademik.
+    </p>
+  </section>
+{% endblock %}

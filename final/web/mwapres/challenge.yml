@@ -1,0 +1,30 @@
+name: mwapres
+author: ji4xuu
+category: Web
+
+description: |
+  Setelah sebelumnya Gibran Rakabuming Raka berhasil maju ke Pilpres 2024 dengan mengakali MPR dan memenangkannya, sekarang sosok dengan kemiripan nama, Gibranto Rakabuming Raka berusaha maju Mapres. Apakah Gibranto bisa menang?
+
+  Disclaimer: Semua kesamaan nama, tokoh, kejadian, dan unsur lain dalam challenge ini adalah ketidaksengajaan belaka serta tidak dimaksudkan untuk merujuk kepada pihak mana pun.
+
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  function: logarithmic
+
+connection_info: NEEDS_CONFIRMATION
+
+files:
+  - dist/mwapres-source.zip
+
+flags:
+  - type: static
+    content: agrihack{mundur_w4pr35_m4ju_mw4pr35_1527a63899fd93ff}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"

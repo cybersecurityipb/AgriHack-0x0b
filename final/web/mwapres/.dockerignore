@@ -1,0 +1,8 @@
+.git/
+.env
+data/
+runtime/
+dist/
+README.md
+challenge.yml
+compose.yml

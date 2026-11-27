@@ -1,0 +1,21 @@
+services:
+  mwapres:
+    container_name: mwapres
+    image: agrihack-mwapres:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "8000:8000"
+    environment:
+      FLAG: ${FLAG:?Set FLAG before starting the challenge}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    volumes:
+      - mwapres-data:/app/data
+      - mwapres-runtime:/app/runtime
+    restart: unless-stopped
+
+volumes:
+  mwapres-data:
+  mwapres-runtime:

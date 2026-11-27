@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Seleksi Mapres{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">Seleksi Mapres <span>UGM</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="/">Beranda</a>
+        {% if can_access_documents %}
+          <a href="/berkas">Berkas saya</a>
+          <a href="/pendaftaran">Pendaftaran Mapres</a>
+        {% endif %}
+      </nav>
+      <div class="account">
+        {% if identity %}
+          <span>{{ identity.nama }}</span>
+          <form action="/logout" method="post"><button class="link-button">Keluar</button></form>
+        {% else %}
+          <a class="login-link" href="/sso/login">Masuk dengan akun UGM</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="shell">{% block content %}{% endblock %}</main>
+  <footer><div class="shell">Simulasi CTF fiktif</div></footer>
+</body>
+</html>
