@@ -12,8 +12,8 @@ Your objective is to identify the last site that received the signal, not the tr
 
 Some sources you may need:
 - Google Maps
-- https://www.numbersoddities.nl/recordings.html
-- https://priyom.org/
+- https://priyom.org
+- https://www.numbersoddities.nl
 
 ## connection
 chall.agrihack.my.id:36005
