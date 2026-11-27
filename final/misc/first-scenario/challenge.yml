@@ -1,0 +1,35 @@
+name: "The Forgotten Language"
+author: "Kae"
+category: "Misc"
+
+description: |
+  Somewhere beyond the reach of the Star Stream, a forgotten story remains unread.
+  Even the constellations have forgotten its meaning.
+  Perhaps, all it ever needed was a reader.
+
+attribution: "AgriHack 0x0B Problem Setter"
+
+value: 500
+type: standard
+
+image: "."
+protocol: tcp
+host: null
+
+connection_info: "nc chall.agrihack.my.id 35066"
+
+files: []
+
+flags:
+  - "agrihack{4_truth_0nly_th3_r34d3r_c4n_und3rst4nd}"
+
+attempts: 0
+logic: any
+
+topics: []
+tags: []
+hints: []
+
+state: hidden
+
+version: "0.1"
