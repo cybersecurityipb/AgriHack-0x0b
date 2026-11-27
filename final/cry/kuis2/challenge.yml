@@ -1,0 +1,55 @@
+name: "kuis 2"
+author: "Elgory"
+category: "Crypto"
+
+description: |
+  lahhh ada kuis lagi? inimah namanya fenomena mau UAS kuis mulu
+
+attribution: "AgriHack 0x0B Problem Setter"
+
+# Scoring
+value: 500
+type: standard
+
+# Docker/service
+image: "."
+protocol: tcp
+host: null
+
+connection_info: "nc chall.agrihack.my.id 33005"
+
+files: []
+
+flags:
+  - "agrihack{crypt0_k0k_0s1nt_s1h_semoga_nilai_ipbm_kita_semua_ijo}"
+
+attempts: 0
+
+# Cara menentukan flag benar
+logic: any
+
+# Metadata tambahan
+topics:
+  - classical cipher
+  - caesar cipher
+  - vigenere cipher
+  - osint
+
+tags:
+  - easy-medium
+  - crypto
+  - osint
+
+# Hints
+hints:
+  - content: "Dari tiga key yang diberikan, hanya satu yang menghasilkan kata yang masuk akal. Coba semuanya."
+    cost: 0
+
+  - content: "Pencuri flag meninggalkan jejak di media sosial. Cari akunnya."
+    cost: 50
+
+# Status
+state: hidden
+
+# Versi spesifikasi ctfcli, bukan versi revisi soal
+version: "0.1"

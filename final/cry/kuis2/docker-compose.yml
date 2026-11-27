@@ -1,0 +1,15 @@
+services:
+  crypto-quiz2:
+    build: .
+    container_name: agrihack-cry-crypto-quiz2
+    restart: unless-stopped
+    ports:
+      - "33005:1337"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 128m
+    cpus: 0.25
