@@ -1,0 +1,44 @@
+services:
+  root-of-trust:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agrihack-root-of-trust
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-32407}:${PORT:-3000}"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "${PORT:-3000}"
+      DB_PATH: /app/data/root-of-trust.db
+      FLAG: "${FLAG:?Copy .env.example to .env and set FLAG}"
+      # Leave unset to generate an ephemeral per-container signing key.
+      SESSION_SECRET: "${SESSION_SECRET:-}"
+    volumes:
+      - rot_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  rot_data:

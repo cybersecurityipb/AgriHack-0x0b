@@ -1,0 +1,38 @@
+name: "Root of Trust"
+author: "Agrihack"
+category: web
+description: |
+  Verdant Dynamics operates **ROOT OF TRUST**, its central autonomous greenhouse management platform overseeing cultivation zones, environmental sensor probes, harvest approvals, and the **Secure Harvest Vault**.
+
+  > *"When the system trusts the wrong root, everything can be harvested."*
+
+  You have been issued night-shift operator credentials:
+  - **Username:** `operator.kestrel`
+  - **Password:** `Greenhouse#2026`
+
+  Explore the platform, inspect how its internal services communicate, and unlock the Secure Harvest Vault.
+
+value: 500
+type: standard
+
+connection_info: https://chall.agrihack.my.id:32407
+
+flags:
+  - type: static
+    content: agrihack{Th4nk5_F0r_B31ng_P4rt_0f_Agr1h4ck2026_Th3_H4rv35t_1s_D0n3_Th3_Gr33nh0us3_1s_Cl053d_Th3_S3rv3r_1s_0ff_4nd_Th3_0rg4n1z3r5_F1n4lly_N33d_Th31r_5l33p}
+    data: case_sensitive
+
+topics:
+  - whitebox web security
+  - parser differential
+  - business logic
+
+tags:
+  - web
+  - whitebox
+
+files:
+  - dist/root-of-trust.zip
+
+state: visible
+version: "0.1"

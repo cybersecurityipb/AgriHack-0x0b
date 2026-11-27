@@ -1,0 +1,17 @@
+{
+  "name": "root-of-trust",
+  "version": "2.6.0",
+  "description": "ROOT OF TRUST — Verdant Dynamics autonomous greenhouse management platform",
+  "private": true,
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/app.js",
+    "reset": "node --disable-warning=ExperimentalWarning src/database.js --reset"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

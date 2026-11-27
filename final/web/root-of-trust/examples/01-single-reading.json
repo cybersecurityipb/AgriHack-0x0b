@@ -1,0 +1,12 @@
+{
+  "schema": "vd.manifest/2",
+  "manifest_ref": "MF-20261123-0001",
+  "operator": "operator.kestrel",
+  "plot_id": "GH-01",
+  "sensor_id": "VD-SN-0101",
+  "gateway": "VD-GW-01",
+  "calibration": { "class": "field", "certificate": "VD-CAL-F-2026-118" },
+  "readings": [
+    { "seq": 1209, "captured_at": "2026-11-23T02:40:00Z", "moisture": 63.8, "ph": 6.34, "nitrogen": 108.4, "temperature": 21.6, "humidity": 66.2 }
+  ]
+}
