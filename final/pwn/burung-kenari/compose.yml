@@ -1,0 +1,22 @@
+
+services:
+  burung-kenari:
+    container_name: burung-kenari
+    image: agrihack-burung-kenari:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "31222:31222"
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32

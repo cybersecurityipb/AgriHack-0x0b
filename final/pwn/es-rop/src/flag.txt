@@ -1,0 +1,1 @@
+agrihack{SROP_stands_for_SigReturn_Oriented_Programming_which_allows_u_to_invoke_another_syscall_easily}

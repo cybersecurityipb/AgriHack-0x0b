@@ -1,0 +1,22 @@
+
+services:
+  es-rop:
+    container_name: es-rop
+    image: agrihack-es-rop:local
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    init: true
+    ports:
+      - "31333:31333"
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32

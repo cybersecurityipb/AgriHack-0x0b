@@ -1,0 +1,28 @@
+name: Burung Kenari
+author: nia
+category: Pwn
+
+description: |
+  Self-explanatory
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 10
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31222
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{canary_in_the_coal_mine_is_an_idiom_for_a_warning_sign}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"

@@ -1,0 +1,28 @@
+name: Perpus
+author: nia
+category: Pwn
+
+description: |
+  Perpus LSI enak ya buat nugas, sayang banget hari ahad tutup
+
+type: dynamic
+extra:
+    initial: 500
+    decay: 10
+    minimum: 100
+    function: logarithmic
+
+connection_info: nc chall.agrihack.my.id 31444
+
+files:
+  - dist/chall
+
+flags:
+  - type: static
+    content: agrihack{nobody_would_put_a_win_function_in_their_C_executable_but_almost_everyone_uses_libc_btw_semangat_kuisnya}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
