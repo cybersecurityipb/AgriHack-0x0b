@@ -17,7 +17,7 @@ extra:
 connection_info: http://chall.agrihack.my.id:32005
 
 files:
-  - dist/mwapres-source.zip
+  - dist/dist.zip
 
 flags:
   - type: static
