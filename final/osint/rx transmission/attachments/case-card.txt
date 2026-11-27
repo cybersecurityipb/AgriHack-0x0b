@@ -1,0 +1,8 @@
+CASE CARD: SIM-RX-0119
+
+Date: 11 May 2003
+Time: 20:00 UTC
+
+The message ID field is unreadable. Recover it from the schedule pattern and the surrounding monitoring records.
+
+The message archive is unlocked by entering the recovered ID twice.

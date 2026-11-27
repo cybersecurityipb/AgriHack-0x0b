@@ -1,0 +1,9 @@
+CASE FILE: RX-03 / TRANSFER 1
+
+This is a synthetic challenge reconstruction, not an authentic historical monitoring record.
+
+The transfer contains only a short excerpt. The operator's note reads:
+
+"A five-digit marker repeats. Six chimes follow. The number groups after the chimes appear in pairs. The end of the excerpt has another six chimes. The longer lead-in and other portions were not included in this transfer."
+
+No station name or complete receiver location is supplied in this case file.
