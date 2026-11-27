@@ -1,0 +1,25 @@
+name: "Lariiiiiiiiiiii"
+author: "vlengntng"
+category: "Reverse Engineering"
+description: |
+  Mamaaaaa ada setaaaaaann
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+tags:
+  - "Easy"
+files:
+  - attachments/ghost-run.zip
+state: hidden
+connection_info: nc chall.agrihack.my.id 5002
+
+attribution: vlengntng
+image: .
+protocol: tcp
+flags:
+  - type: static
+    content: "agrihack{6f5_94mp4n9_k4n_h3h3_j4n94n_huj47_pr0b537_y444}"
+    data: case_sensitive

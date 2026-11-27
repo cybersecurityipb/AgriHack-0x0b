@@ -1,0 +1,25 @@
+name: "Struk"
+author: "vlengntng"
+category: "Reverse Engineering"
+description: |
+  apakah ada ridem cod buat dapat gif koddd ?!?!?!?!?!?!??!?!?!?!?
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+tags:
+  - "Easy"
+files:
+  - attachments/struk-terakhir.zip
+state: hidden
+connection_info: nc chall.agrihack.my.id 5001
+
+attribution: vlengntng
+image: .
+protocol: tcp
+flags:
+  - type: static
+    content: "agrihack{pr0b537_ud4h_1l4n9_4r4h_1n1_ud4h_94mp4n9_b4n937_l0h_y4}"
+    data: case_sensitive

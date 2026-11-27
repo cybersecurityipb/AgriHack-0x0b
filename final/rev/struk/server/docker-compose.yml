@@ -1,0 +1,22 @@
+name: agrihack-struk-terakhir
+services:
+  struk-terakhir:
+    build:
+      context: .
+    ports:
+      - "${PORT:-5001}:1337"
+    volumes:
+      - type: bind
+        source: ./flag.txt
+        target: /run/secrets/challenge_flag
+        read_only: true
+        bind:
+          create_host_path: false
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 128m
+    cpus: 1.0
+    restart: unless-stopped

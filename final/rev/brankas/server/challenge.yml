@@ -1,0 +1,22 @@
+name: "Brankas???"
+author: "vlengntng"
+category: "Reverse Engineering"
+description: |
+  Aku menemukan brankas apakah isinya my bini gweh??
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+tags:
+  - "Medium"
+files:
+  - attachments/the-last-heist.zip
+state: hidden
+
+attribution: vlengntng
+flags:
+  - type: static
+    content: "agrihack{b4n9_ud4h_b4n9_c4p3_b4ny4k_k4l1_pr0b537_j4h4777}"
+    data: case_sensitive
