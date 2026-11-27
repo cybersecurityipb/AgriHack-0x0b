@@ -17,7 +17,7 @@ extra:
   function: logarithmic
 
 # Replace before importing into CTFd.
-connection_info: http://CHALLENGE_HOST:PORT
+connection_info: http://chall.agrihack.my.id:33003/
 
 flags:
   - type: static
