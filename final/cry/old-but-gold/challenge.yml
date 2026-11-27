@@ -1,0 +1,30 @@
+name: "Old But Gold?"
+author: ji4xuu
+category: Crypto
+
+description: |
+  ji4xuu, the crypto player and the problem setter behind this challenge, is now
+  exploring web exploitation. With zimrion carrying DFIR and Yajan focused on
+  pwn/rev, there is no dedicated web player left on the team.
+
+  Flag format: agrihack{...}
+
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  function: logarithmic
+
+# Replace before importing into CTFd.
+connection_info: http://CHALLENGE_HOST:PORT
+
+flags:
+  - type: static
+    content: agrihack{4mpun_b4ng_j4g0_7e017aaa7af1bd8b}
+    data: case_sensitive
+
+attempts: 0
+logic: any
+state: hidden
+version: "0.1"
