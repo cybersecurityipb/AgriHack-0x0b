@@ -6,7 +6,7 @@ RUN apt-get update \
     && useradd -m -s /usr/sbin/nologin ctf
 
 WORKDIR /app
-COPY server.py /app/server.py
+COPY src/server.py /app/server.py
 RUN chown -R root:root /app && chmod 755 /app && chmod 644 /app/server.py
 
 USER ctf
