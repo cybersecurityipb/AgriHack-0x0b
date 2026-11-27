@@ -45,6 +45,8 @@ Password: `SgAEUDUUkhjHdd9UOQ3l2M95`
 
 After login, participants see the static Village Hall image and an interactive Leaflet/OpenStreetMap guess map. They must locate the **receiver site**, not infer a transmitter location from HF propagation.
 
+The final description adds a second OSINT hint: the receiver site is in the county referenced by the real station's nickname. E03 is known as the **Lincolnshire Poacher**, pointing investigators to Lincolnshire. The target is the Village Hall.
+
 ## 6. Validate and receive the flag
 
 The answer is the Village Hall map marker from the case evidence:
