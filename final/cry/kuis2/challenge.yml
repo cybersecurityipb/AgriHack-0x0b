@@ -1,28 +1,25 @@
 name: "kuis 2"
-author: "elgory"
-category: "Crypto"
+author: elgory
+category: Crypto
 
 description: |
   lahhh ada kuis lagi? inimah namanya fenomena mau UAS kuis mulu
 
-value: 500
-type: standard
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  function: logarithmic
 
-attribution: "AgriHack 0x0B Problem Setter"
-
-# Docker/service
-image: "."
-protocol: tcp
-host: null
-connection_info: "nc chall.agrihack.my.id 33005"
-
-files: []
-
-state: hidden
+connection_info: nc chall.agrihack.my.id 33005
 
 flags:
   - type: static
     content: "agrihack{crypt0_k0k_0s1nt_s1h_semoga_nilai_ipbm_kita_semua_ijo}"
     data: case_sensitive
 
+attempts: 0
 logic: any
+state: hidden
+version: "0.1"
