@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor Telemetry · ROOT OF TRUST</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="telemetry">
+<main class="content" id="content">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Edge Sensor Mesh</div>
+      <h1>Sensor Telemetry</h1>
+      <p>Probe inventory and stored telemetry history. Data enters the platform through signed gateway manifests.</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <select class="input" id="plot-select" style="width:auto"></select>
+      <select class="input" id="sensor-select" style="width:auto"></select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2 id="chart-title">Telemetry history</h2><div class="sub" id="chart-sub">Select a plot</div></div>
+      <div class="seg" id="metric">
+        <button class="on" data-m="moisture">Moisture</button><button data-m="ph">pH</button><button data-m="nitrogen">Nitrogen</button><button data-m="temperature">Temperature</button>
+      </div>
+    </div>
+    <div class="chart" id="history-chart"><div class="skel" style="height:100%"></div></div>
+  </div>
+
+  <div class="grid g-main" style="margin-top:18px">
+    <div class="card">
+      <div class="card-head"><div><h2>Telemetry frames</h2><div class="sub">Newest first</div></div></div>
+      <div class="table-wrap" style="max-height:440px;overflow-y:auto"><table>
+        <thead><tr><th>Captured</th><th>Probe</th><th>Seq</th><th>Moist.</th><th>pH</th><th>N</th><th>Grade</th><th>Source</th></tr></thead>
+        <tbody id="frames"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Probe inventory</h2><div class="sub">All installed instruments</div></div></div>
+      <div id="sensors"></div>
+    </div>
+  </div>
+</main>
+<script src="/js/app.js"></script>
+<script src="/js/pages/telemetry.js"></script>
+</body>
+</html>

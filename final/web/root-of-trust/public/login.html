@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · ROOT OF TRUST — Verdant Dynamics</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="login-page">
+  <section class="login-visual">
+    <!-- Atmospheric greenhouse scene (pure SVG) -->
+    <svg class="scene" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#03110b"/><stop offset=".55" stop-color="#0a2a1c"/><stop offset="1" stop-color="#04100a"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".38" r=".55">
+          <stop offset="0" stop-color="#2fd58b" stop-opacity=".35"/><stop offset=".5" stop-color="#2fd58b" stop-opacity=".08"/><stop offset="1" stop-color="#2fd58b" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fe0b0" stop-opacity=".10"/><stop offset="1" stop-color="#7fe0b0" stop-opacity=".02"/>
+        </linearGradient>
+        <linearGradient id="leafg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3fbf7a"/><stop offset="1" stop-color="#0d3a24"/>
+        </linearGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <rect width="900" height="900" fill="url(#sky)"/>
+      <rect width="900" height="900" fill="url(#glow)"/>
+
+      <!-- Greenhouse arch structure -->
+      <g stroke="#3d8a64" stroke-opacity=".35" fill="none" stroke-width="1.4">
+        <path d="M60 760 V420 Q450 40 840 420 V760" fill="url(#glass)"/>
+        <path d="M150 760 V445 Q450 120 750 445 V760"/>
+        <path d="M250 760 V470 Q450 210 650 470 V760" stroke-opacity=".22"/>
+        <path d="M450 760 V130"/>
+        <path d="M255 760 V250 M645 760 V250" stroke-opacity=".25"/>
+        <path d="M60 520 H840 M60 620 H840" stroke-opacity=".18"/>
+        <path d="M120 330 L450 130 L780 330" stroke-opacity=".15"/>
+      </g>
+      <!-- LED grow light bars -->
+      <g>
+        <rect x="190" y="360" width="200" height="4" rx="2" fill="#b5d96a" opacity=".8"/>
+        <rect x="510" y="360" width="200" height="4" rx="2" fill="#b5d96a" opacity=".8"/>
+        <rect x="190" y="364" width="200" height="60" fill="#b5d96a" opacity=".06" filter="url(#blur)"/>
+        <rect x="510" y="364" width="200" height="60" fill="#b5d96a" opacity=".06" filter="url(#blur)"/>
+      </g>
+      <!-- Plant rows -->
+      <g id="rows">
+        <rect x="0" y="760" width="900" height="140" fill="#030a06"/>
+        <rect x="80" y="700" width="740" height="18" rx="4" fill="#0e2a1c" stroke="#2fd58b" stroke-opacity=".18"/>
+        <g class="sway"><path d="M120 700c0-40 10-70 30-90-4 34-12 62-30 90zM150 700c0-30-6-60-30-80 8 30 16 56 30 80z" fill="url(#leafg)"/></g>
+        <g class="sway" style="animation-delay:-1s"><path d="M210 700c0-46 12-80 34-100-5 38-14 70-34 100zM238 700c0-34-8-64-34-86 10 32 18 60 34 86z" fill="url(#leafg)"/></g>
+        <g class="sway" style="animation-delay:-2s"><path d="M300 700c0-40 10-70 30-90-4 34-12 62-30 90zM330 700c0-30-6-60-30-80 8 30 16 56 30 80z" fill="url(#leafg)"/></g>
+        <g class="sway" style="animation-delay:-3s"><path d="M390 700c0-50 12-86 36-108-6 42-15 76-36 108zM420 700c0-36-8-68-36-90 10 34 20 64 36 90z" fill="url(#leafg)"/></g>
+        <g class="sway" style="animation-delay:-1.5s"><path d="M480 700c0-50 12-86 36-108-6 42-15 76-36 108zM510 700c0-36-8-68-36-90 10 34 20 64 36 90z" fill="url(#leafg)"/></g>
+        <g class="sway" style="animation-delay:-2.5s"><path d="M570 700c0-40 10-70 30-90-4 34-12 62-30 90zM600 700c0-30-6-60-30-80 8 30 16 56 30 80z" fill="url(#leafg)"/></g>
+        <g class="sway" style="animation-delay:-.5s"><path d="M660 700c0-46 12-80 34-100-5 38-14 70-34 100zM688 700c0-34-8-64-34-86 10 32 18 60 34 86z" fill="url(#leafg)"/></g>
+        <g class="sway" style="animation-delay:-3.5s"><path d="M750 700c0-40 10-70 30-90-4 34-12 62-30 90zM780 700c0-30-6-60-30-80 8 30 16 56 30 80z" fill="url(#leafg)"/></g>
+      </g>
+      <!-- Sensor beacons -->
+      <g fill="#2fd58b">
+        <circle cx="165" cy="690" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="435" cy="690" r="3"><animate attributeName="opacity" values="1;.2;1" dur="3.1s" repeatCount="indefinite"/></circle>
+        <circle cx="705" cy="690" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2.7s" repeatCount="indefinite"/></circle>
+      </g>
+      <!-- Mesh lines between beacons -->
+      <g stroke="#2fd58b" stroke-opacity=".25" stroke-dasharray="3 6" fill="none">
+        <path d="M165 690 Q300 560 435 690 Q570 560 705 690"><animate attributeName="stroke-dashoffset" from="0" to="-90" dur="4s" repeatCount="indefinite"/></path>
+      </g>
+      <!-- Floating spores / particles -->
+      <g fill="#b5d96a">
+        <circle class="float" cx="200" cy="520" r="1.6"/><circle class="float" style="animation-delay:-2s" cx="320" cy="460" r="1.2"/>
+        <circle class="float" style="animation-delay:-4s" cx="560" cy="500" r="1.8"/><circle class="float" style="animation-delay:-6s" cx="690" cy="440" r="1.3"/>
+        <circle class="float" style="animation-delay:-3s" cx="450" cy="560" r="1.1"/><circle class="float" style="animation-delay:-5s" cx="780" cy="580" r="1.5"/>
+      </g>
+    </svg>
+    <div class="overlay"></div>
+    <div class="scanline"></div>
+
+    <div class="login-top">
+      <div style="display:flex;align-items:center;gap:12px" id="brand-slot"></div>
+      <span class="pill"><span class="dot"></span>Complex Æ-3 · Online</span>
+    </div>
+
+    <div class="login-copy">
+      <div class="eyebrow">Autonomous Greenhouse Management</div>
+      <h1>ROOT <span>OF</span> TRUST</h1>
+      <p>“When the system trusts the wrong root, everything can be harvested.”</p>
+      <div class="facility">
+        <div><div class="k">Plots</div><div class="v">6 active</div></div>
+        <div><div class="k">Probes</div><div class="v" id="f-probes">9 / 9</div></div>
+        <div><div class="k">Canopy</div><div class="v" id="f-temp">21.4°C</div></div>
+        <div><div class="k">Vault</div><div class="v" style="color:var(--red)">Sealed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-box">
+      <span class="badge b-green">Operator Console · v2.6</span>
+      <h2>Sign in to the facility</h2>
+      <p class="lead">Authenticate with your Verdant Dynamics operator credentials.</p>
+      <form id="login-form" autocomplete="on">
+        <div class="field">
+          <label for="username">Operator ID</label>
+          <input class="input mono" id="username" name="username" placeholder="operator.name" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Passphrase</label>
+          <input class="input" id="password" name="password" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary" type="submit" id="login-btn">Authenticate</button>
+        <div class="login-error" id="login-error"></div>
+      </form>
+      <div class="login-foot">
+        <span>© 2026 Verdant Dynamics</span>
+        <span class="mono">TLS · SESSION-BOUND WORKSPACE</span>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

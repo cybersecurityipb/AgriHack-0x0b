@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harvest Management · ROOT OF TRUST</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="harvest">
+<main class="content" id="content">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Harvest Control</div>
+      <h1>Harvest Management</h1>
+      <p>Readiness is computed server-side from each plot's decision window: the three most recent telemetry readings. Custodians may request a harvest once every check passes.</p>
+    </div>
+  </div>
+
+  <div class="grid g-main">
+    <div>
+      <div class="grid g-2" id="plots"><div class="card"><div class="skel" style="height:300px"></div></div><div class="card"><div class="skel" style="height:300px"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Request history</h2><div class="sub">Harvest decisions in this workspace</div></div></div>
+      <div id="history" class="feed" style="max-height:none"></div>
+    </div>
+  </div>
+</main>
+<script src="/js/app.js"></script>
+<script src="/js/pages/harvest.js"></script>
+</body>
+</html>

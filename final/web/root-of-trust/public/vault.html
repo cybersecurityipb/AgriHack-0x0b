@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Harvest Vault · ROOT OF TRUST</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="vault">
+<main class="content" id="content">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">VD-SHV-01</div>
+      <h1>Secure Harvest Vault</h1>
+      <p>Cryptographically sealed storage for the Genesis Seed Reserve harvest output. The vault releases only after an approved harvest of its linked plot.</p>
+    </div>
+    <span class="pill" id="state-pill"><span class="dot red"></span>Sealed</span>
+  </div>
+
+  <div class="vault-stage">
+    <div class="card vault-core" id="core">
+      <div class="vault-dial">
+        <svg viewBox="0 0 400 400" fill="none">
+          <defs>
+            <radialGradient id="vg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#12241b"/><stop offset="1" stop-color="#060c09"/></radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" stroke="rgba(120,190,150,.12)"/>
+          <g class="ring-3"><circle cx="200" cy="200" r="178" stroke="rgba(47,213,139,.25)" stroke-dasharray="2 10"/></g>
+          <g class="ring-1" id="ring1"></g>
+          <g class="ring-2">
+            <circle cx="200" cy="200" r="132" stroke="rgba(181,217,106,.25)" stroke-dasharray="60 20 10 20"/>
+          </g>
+          <!-- locking bolts -->
+          <g id="bolts" fill="#1a2d24" stroke="rgba(47,213,139,.4)"></g>
+          <circle cx="200" cy="200" r="112" fill="url(#vg)" stroke="rgba(47,213,139,.3)"/>
+          <circle cx="200" cy="200" r="86" stroke="rgba(120,190,150,.14)"/>
+          <g id="glyph" transform="translate(176 168)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="22" width="44" height="34" rx="6" stroke="#ef6461"/>
+            <path id="shackle" d="M12 22V14a12 12 0 0 1 24 0v8" stroke="#ef6461" style="transition:transform .8s"/>
+            <circle cx="24" cy="38" r="4" fill="#ef6461"/>
+          </g>
+        </svg>
+      </div>
+      <div class="lock-state" id="lock-state">● SEAL ENGAGED</div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><div><h2>Security classification</h2><div class="sub" id="vault-name">VD-SHV-01</div></div></div>
+        <div class="hazard" id="hazard"></div>
+        <div class="classif" id="classif"></div>
+        <dl class="kv">
+          <dt>Linked plot</dt><dd id="linked">GH-07</dd>
+          <dt>Custody chain</dt><dd>Agronomy → Night-shift custodian</dd>
+          <dt>Seal mechanism</dt><dd>Harvest-approval attestation</dd>
+          <dt>Status</dt><dd id="status-dd" style="color:var(--red)">LOCKED</dd>
+        </dl>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div class="card-head"><div><h2>Authorization requirements</h2><div class="sub">All conditions are verified server-side</div></div></div>
+        <div id="reqs"></div>
+        <div id="secret"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/js/app.js"></script>
+<script src="/js/pages/vault.js"></script>
+</body>
+</html>

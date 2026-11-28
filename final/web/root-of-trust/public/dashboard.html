@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · ROOT OF TRUST</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard">
+<main class="content" id="content">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Facility Overview</div>
+      <h1 id="greeting">Good evening, operator</h1>
+      <p>Live environmental state of Greenhouse Complex Æ-3, aggregated from the edge sensor mesh.</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <span class="pill" id="sync-pill"><span class="dot"></span>Synchronising…</span>
+    </div>
+  </div>
+
+  <div class="grid g-4" id="stats">
+    <div class="card stat"><div class="skel" style="height:90px"></div></div>
+    <div class="card stat"><div class="skel" style="height:90px"></div></div>
+    <div class="card stat"><div class="skel" style="height:90px"></div></div>
+    <div class="card stat"><div class="skel" style="height:90px"></div></div>
+  </div>
+
+  <div class="grid g-main" style="margin-top:18px">
+    <div class="card">
+      <div class="card-head">
+        <div><h2>Environmental trend</h2><div class="sub">Facility-wide mean, 20-minute buckets · last 8 hours</div></div>
+        <div class="legend"><span><i style="background:#2fd58b"></i>Soil moisture %</span><span><i style="background:#5cc8d6"></i>Air humidity %</span><span><i style="background:#e8b04a"></i>Canopy °C</span></div>
+      </div>
+      <div class="chart" id="trend-chart"><div class="skel" style="height:100%"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Recent system activity</h2><div class="sub">Workspace event stream</div></div></div>
+      <div class="feed" id="feed"><div class="skel" style="height:300px"></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="card-head"><div><h2>Sensor readings</h2><div class="sub">Rolling 3-hour mean across all probes</div></div></div>
+    <div class="gauges" id="gauges"></div>
+  </div>
+
+  <div class="grid g-main" style="margin-top:18px">
+    <div class="card">
+      <div class="card-head"><div><h2>Active plots</h2><div class="sub">Harvest readiness from the decision window</div></div><a class="btn btn-sm btn-ghost" href="/plots">View all</a></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Plot</th><th>Crop</th><th>Class</th><th>Moisture</th><th>pH</th><th>N (ppm)</th><th>Readiness</th></tr></thead>
+        <tbody id="plot-rows"><tr><td colspan="7"><div class="skel"></div></td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Synchronisation</h2><div class="sub">Edge gateway status</div></div></div>
+      <div id="sync"></div>
+    </div>
+  </div>
+</main>
+<script src="/js/app.js"></script>
+<script src="/js/pages/dashboard.js"></script>
+</body>
+</html>

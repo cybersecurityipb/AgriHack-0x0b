@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Documentation · ROOT OF TRUST</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="docs">
+<main class="content" id="content">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Internal Reference · Rev 2.6</div>
+      <h1>System Documentation</h1>
+      <p>Operator handbook and internal API reference for the ROOT OF TRUST platform.</p>
+    </div>
+  </div>
+
+  <div class="docs">
+    <nav class="docs-nav">
+      <a href="#architecture">Architecture</a>
+      <a href="#workspaces">Workspaces</a>
+      <a href="#manifests">Manifest format</a>
+      <a href="#probes">Probe classes</a>
+      <a href="#readiness">Harvest readiness</a>
+      <a href="#vault">Secure Harvest Vault</a>
+      <a href="#api">API reference</a>
+      <a href="#errors">Error envelope</a>
+    </nav>
+
+    <div>
+      <div class="card doc-section" id="architecture">
+        <h2>Architecture</h2>
+        <p>ROOT OF TRUST is a Node.js/Express service backed by SQLite. Edge gateways deliver sensor data as <b>manifests</b>; the platform ingests them through a two-stage pipeline:</p>
+        <pre class="code">gateway ──► POST /api/telemetry/import
+              │
+              ├─ Stage 2 · manifest-validator   (VD-CMS canonical decoder)  → accept / reject
+              └─ Stage 3 · telemetry-processor  (platform JSON decoder)     → telemetry rows
+                                                                            │
+                         harvest-service ◄── decision window (3 latest) ◄───┘
+                               │
+                               └─► Secure Harvest Vault</pre>
+        <p>The validator is a pure gatekeeper and never writes data. The processor commits readings and advances each probe's sequence counter. The harvest service evaluates readiness from stored telemetry only.</p>
+      </div>
+
+      <div class="card doc-section" id="workspaces">
+        <h2>Workspaces</h2>
+        <p>Every sign-in provisions a private <b>workspace</b>: a full copy of the facility (plots, probes, 8 hours of baseline telemetry). Nothing you do is visible to other operators. Use <b>Reset workspace</b> in the top bar to restore the facility baseline at any time. Signing out discards the workspace.</p>
+      </div>
+
+      <div class="card doc-section" id="manifests">
+        <h2>Manifest format · <span class="mono">vd.manifest/2</span></h2>
+        <p>Manifests are JSON documents describing a batch of readings from a single probe.</p>
+<pre class="code">{
+  "schema": "vd.manifest/2",
+  "manifest_ref": "MF-20261123-A1B2",
+  "operator": "operator.kestrel",
+  "plot_id": "GH-01",
+  "sensor_id": "VD-SN-0101",
+  "gateway": "VD-GW-01",
+  "calibration": { "class": "field", "certificate": "VD-CAL-F-2026-118" },
+  "readings": [
+    { "seq": 1209, "captured_at": "2026-11-23T02:41:00Z",
+      "moisture": 63.4, "ph": 6.41, "nitrogen": 118.2,
+      "temperature": 21.7, "humidity": 64.0 }
+  ]
+}</pre>
+        <ul>
+          <li><code>operator</code> must match the authenticated session.</li>
+          <li>Telemetry may only be submitted for plots you <b>own</b>; the probe must be installed in that plot and <code>ACTIVE</code>.</li>
+          <li><code>calibration.class</code> must match the probe's class. Reference calibration certificates are issued to L3 staff only.</li>
+          <li>1–12 readings; <code>seq</code> must strictly increase beyond the probe's current sequence head (replay protection).</li>
+          <li><code>captured_at</code> must be ISO-8601, not more than 2 minutes in the future and not older than 24 hours.</li>
+          <li>Duplicate member names are resolved per VD-CMS §4.2 by the canonical decoder.</li>
+        </ul>
+      </div>
+
+      <div class="card doc-section" id="probes">
+        <h2>Probe classes</h2>
+        <div class="table-wrap" style="margin:10px 0 0;border:1px solid var(--line);border-radius:10px"><table>
+          <thead><tr><th>Class</th><th>Instrument</th><th>Nitrogen range</th><th>Data grade</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-gray">field</span></td><td>Terrasense TS-4 / TS-6</td><td class="mono">0 – 150 ppm</td><td>field</td></tr>
+            <tr><td><span class="badge b-cyan">reference</span></td><td>Halcyon RX-9</td><td class="mono">0 – 400 ppm</td><td>reference (when declared with a reference calibration)</td></tr>
+          </tbody></table></div>
+        <p>Common limits: moisture 0–100 %, pH 3–10, temperature −10–60 °C, humidity 0–100 %.</p>
+      </div>
+
+      <div class="card doc-section" id="readiness">
+        <h2>Harvest readiness</h2>
+        <p>Readiness is evaluated over the <b>decision window</b>: the three most recent readings stored for a plot (by capture time).</p>
+        <ul>
+          <li><b>WINDOW</b> — three readings available.</li>
+          <li><b>FRESHNESS</b> — newest reading less than 15 minutes old; window spans at most 60 minutes.</li>
+          <li><b>CHAIN</b> — all readings from one probe with consecutive sequence numbers.</li>
+          <li><b>MOISTURE</b> — window mean inside the plot's band.</li>
+          <li><b>PH</b> — every reading inside the plot's band.</li>
+          <li><b>NITROGEN</b> — every reading at or above the plot's minimum.</li>
+          <li><b>PROVENANCE</b> — CONTROLLED / RESTRICTED plots require reference-grade readings.</li>
+        </ul>
+        <p>Only a plot's <b>harvest custodian</b> may request a harvest. Approved harvests are scheduled and cannot be repeated.</p>
+      </div>
+
+      <div class="card doc-section" id="vault">
+        <h2>Secure Harvest Vault</h2>
+        <p>The vault <span class="mono">VD-SHV-01</span> stores the sealed output of the Genesis Seed Reserve (GH-07). It is released for a workspace when a harvest of GH-07 is approved in that workspace.</p>
+      </div>
+
+      <div class="card doc-section" id="api">
+        <h2>API reference</h2>
+        <p>All endpoints except login require the <code>rot_session</code> cookie.</p>
+        <div>
+          <div class="endpoint"><span class="method m-post">POST</span>/api/auth/login<span class="desc">{ username, password }</span></div>
+          <div class="endpoint"><span class="method m-post">POST</span>/api/auth/logout<span class="desc">End session, discard workspace</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/user/profile<span class="desc">Identity, role, permissions</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/overview<span class="desc">Facility aggregates</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/activity<span class="desc">Workspace event stream</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/plots<span class="desc">Plot registry</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/plots/:id<span class="desc">Plot detail, probes, readiness</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/telemetry/sensors<span class="desc">Probe inventory</span></div>
+          <div class="endpoint"><span class="method m-post">POST</span>/api/telemetry/import<span class="desc">Raw manifest body</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/telemetry/history<span class="desc">?plot=&amp;sensor=&amp;limit=</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/telemetry/manifests<span class="desc">Submission log</span></div>
+          <div class="endpoint"><span class="method m-post">POST</span>/api/harvest/request<span class="desc">{ plot_id }</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/harvest/status<span class="desc">Readiness + request history</span></div>
+          <div class="endpoint"><span class="method m-get">GET</span>/api/vault<span class="desc">Vault state</span></div>
+          <div class="endpoint"><span class="method m-post">POST</span>/api/workspace/reset<span class="desc">Restore facility baseline</span></div>
+        </div>
+      </div>
+
+      <div class="card doc-section" id="errors">
+        <h2>Response envelope</h2>
+<pre class="code">// success
+{ "ok": true,  "data": { ... } }
+
+// failure
+{ "ok": false, "error": { "code": "PLOT_WRITE_DENIED", "message": "...", "details": [ ... ] } }</pre>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/js/app.js"></script>
+<script src="/js/pages/docs.js"></script>
+</body>
+</html>

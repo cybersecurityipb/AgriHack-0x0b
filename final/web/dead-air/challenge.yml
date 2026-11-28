@@ -1,0 +1,40 @@
+name: "DEAD AIR: SIGNAL 0"
+author: "Agrihack"
+category: web
+description: |
+  **ORPHEUS-9** adalah observatorium radio deep-space yang menangkap transmisi misterius selama tiga belas detik.
+
+  > *Somewhere in the silence, something is still transmitting.*
+
+  Rekamannya tidak lengkap. Dua fragmen sinyal belum berhasil dipulihkan. Receiver observatorium masih aktif, tetapi rekonstruksi otomatis gagal setelah transmisi menghilang.
+
+  Kamu mendapat akses ke receiver ORPHEUS-9. Temukan sinyal, rekonstruksi transmisinya, dan ungkap apa yang bersembunyi di dalam keheningan.
+
+  **Misi: Pulihkan SIGNAL 0.**
+
+  Flag format: `agrihack{...}`
+value: 500
+type: standard
+
+connection_info: http://chall.agrihack.my.id:32619
+
+flags:
+  - type: static
+    content: "agrihack{N0_S1GN4L_W45_F0UND_BUT_S0M3H0W_Y0U_4R3_ST1LL_H3R3_4FT3R_13_S3C0ND5!!!}"
+    data: case_sensitive
+
+topics:
+  - whitebox web security
+  - WebSocket protocol
+  - race condition
+
+tags:
+  - web
+  - whitebox
+  - concurrency
+
+files:
+  - dist/dead-air.zip
+
+state: visible
+version: "0.1"

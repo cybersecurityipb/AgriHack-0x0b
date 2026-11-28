@@ -1,0 +1,8 @@
+node_modules
+.git
+.env
+organizer
+Solver
+tests
+dist.zip
+dist
