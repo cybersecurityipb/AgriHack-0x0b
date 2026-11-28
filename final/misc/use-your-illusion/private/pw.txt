@@ -1,6 +1,5 @@
 Alur:
-1. Kasih link ig 
-https://www.instagram.com/p/DgKWEbihGOQ-eo37fpikaNHW3GlytaSxUZwue00/?avpt=MXVkNXVkamVjcWJkag%3D%3D
+1. Kasih foto yg wha.jpg
 2. Ambil password di ig (nomor kursi) itu buat steghide
 3. Unduh foto dari platform, steghide extract pake pw dari akun ig
 4. Nanti di dalem folder gnr, bakal ada flag.txt pengecoh -> Ini sbnrnya mengarah ke pastebin
